@@ -201,6 +201,24 @@ footer a{color:var(--navy)}
   .sheet.noimg .panel{grid-template-columns:1fr;width:min(560px,92vw)}
 }
 @media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rail .card{flex-basis:23%}}
+
+/* tarjetas estilo editorial (modelo Mariscoz Márquez): foto limpia, título alto y nítido, sin caja de fondo */
+.card{background:transparent!important;border:0!important;overflow:visible}
+.card .pic{border-radius:2px;overflow:hidden}
+.card .pic img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:none}
+.card:hover .pic img{transform:scale(1.05)}
+.card .body{padding:14px 0 6px;gap:8px}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.card h3{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:21px;line-height:1.05;letter-spacing:.01em}
+.card .price{margin:0!important;padding:0!important;font-size:21px;color:var(--accentd)}
+.card .d{font-size:13px;line-height:1.55;-webkit-line-clamp:3}
+.grid.one{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.grid.one .card{display:flex!important}
+.grid.one .card .body{padding:14px 0 6px!important}
+@media (min-width:700px){.grid.one{grid-template-columns:repeat(3,minmax(0,1fr))!important}.card h3{font-size:26px}}
+@media (min-width:1000px){.grid.one{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.grid{row-gap:34px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.sheet .panel{transition:none;animation:none}}
 </style>
 </head>
@@ -361,7 +379,7 @@ let rvo;function reveal(){if(rvo)rvo.disconnect();rvo=new IntersectionObserver(e
   document.querySelectorAll('.card,.row,.cat-head,.cover,.cta-band,.visit .in>*').forEach(el=>{el.classList.add('rv');rvo.observe(el)})}
 function card(x){const i=x.i;
   return `<button class="card" data-k="${x.k}"><div class="pic"><img src="img/menu/${i.img}" alt="${esc(nm(i))}" loading="lazy"></div>
-  <div class="body"><h3>${esc(nm(i))}${flag(i)}</h3>${i[L]?`<p class="d">${esc(i[L])}</p>`:''}<span class="price">${money(i.price)}</span></div></button>`}
+  <div class="body"><div class="meta"><h3>${esc(nm(i))}${flag(i)}</h3><span class="price">${money(i.price)}</span></div>${i[L]?`<p class="d">${esc(i[L])}</p>`:''}</div></button>`}
 function row(x){const i=x.i;
   const addl=(i.add||[]).map(a=>`${esc(a[L])} +${money(a.price)}`).join(' · ');
   return `<button class="row" data-k="${x.k}"><div><h3>${esc(nm(i))}${flag(i)}</h3>${i[L]?`<p class="d">${esc(i[L])}</p>`:''}${addl?`<p class="addl">${T[L].add}: ${addl}</p>`:''}</div><span class="price">${money(i.price)}</span></button>`}
