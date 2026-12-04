@@ -10,7 +10,7 @@
 <meta property="og:description" content="Cocina auténtica mexicana en Humble, TX. Mira el menú y reserva tu mesa.">
 <meta property="og:image" content="img/share.jpg">
 <meta name="theme-color" content="#F7F1E8">
-<link rel="icon" href="img/logo-navy.png">
+<link rel="icon" href="img/logo-color.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
 /* Brandbook Letty's · Nivel 1 Web: crema + navy + un solo acento (naranja) */
 :root{--cream:#F7F1E8;--paper:#FFFCF7;--navy:#060064;--ink2:#4B4870;--line:#E7DDCF;--accent:#F56A1D;--accentd:#C94F0E}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:118px}
+html{scroll-behavior:smooth;scroll-padding-top:134px}
 body{background:var(--cream);color:var(--navy);font-family:'Work Sans',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar1{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:8px}
-.bar1 .logo img{height:46px;width:auto}
+.bar1 .logo img{height:62px;width:auto}
 .lang{display:flex;gap:2px;font-size:12px;letter-spacing:.16em}
 .lang button{padding:8px 10px;color:var(--ink2)}
 .lang button.on{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
@@ -116,7 +116,7 @@ section.cat[hidden]{display:none}
 .visit .btn:hover{background:var(--cream);color:var(--navy);border-color:var(--cream)}
 .visit img{width:100%;aspect-ratio:4/5;object-fit:cover}
 footer{padding:26px 0 30px;text-align:center;font-size:12px;color:var(--ink2);letter-spacing:.06em}
-footer img{height:70px;width:auto;margin:0 auto 12px}
+footer img{height:120px;width:auto;margin:0 auto 14px}
 footer a{color:var(--navy)}
 
 /* barra inferior */
@@ -190,7 +190,7 @@ footer a{color:var(--navy)}
 
 <header>
   <div class="wrap bar1">
-    <a class="logo" href="./" aria-label="Letty's"><img src="img/logo-navy.png" alt="Letty's Authentic Mexican Cocina"></a>
+    <a class="logo" href="./" aria-label="Letty's"><img src="img/logo-color.png" alt="Letty's Authentic Mexican Cocina"></a>
     <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button></div>
   </div>
   <nav class="wrap tabs" id="tabs" aria-label="Secciones del menú"></nav>
@@ -240,7 +240,7 @@ footer a{color:var(--navy)}
 </section>
 
 <footer class="wrap">
-  <img src="img/logo-navy.png" alt="">
+  <img src="img/logo-color.png" alt="">
   <span>© 2026 Letty's Authentic Mexican Cocina · <a href="specials/" data-t="specials"></a> · <a href="jobs/" data-t="jobs"></a></span>
   <p style="margin-top:8px" data-t="disclaimer"></p>
 </footer>
