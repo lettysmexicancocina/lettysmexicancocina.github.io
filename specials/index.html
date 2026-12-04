@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Especiales · Letty's Authentic Mexican Cocina</title>
+<meta name="description" content="Reservas, brunch de fin de semana, trompo flameado en mesa, fiestas, posadas y catering en Letty's, Humble TX.">
+<meta property="og:title" content="Especiales · Letty's Authentic Mexican Cocina">
+<meta property="og:image" content="../img/share.jpg">
+<meta name="theme-color" content="#F7F1E8">
+<link rel="icon" href="../img/logo-navy.png">
+<style>
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--cream:#F7F1E8;--paper:#FFFCF7;--navy:#060064;--ink2:#4B4870;--line:#E7DDCF;--accent:#F56A1D}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--navy);font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+header img{height:46px}
+.lang{display:flex;gap:2px;font-size:12px;letter-spacing:.16em}
+.lang button{font:inherit;background:none;border:0;padding:8px 10px;color:var(--ink2);cursor:pointer}
+.lang button.on{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+h1{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(56px,10vw,84px);line-height:.92;margin:26px 0 12px}
+h1 em{display:block;font-style:italic;color:var(--accent)}
+.lead{max-width:32em;color:var(--ink2);font-size:16px;line-height:1.55}
+.list{display:grid;gap:16px;margin:34px 0 50px}
+a.sp{display:grid;grid-template-columns:120px 1fr;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .25s}
+a.sp:hover{transform:translateY(-3px)}
+a.sp img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+a.sp .b{padding:16px 16px 16px 18px;display:flex;flex-direction:column;gap:6px}
+a.sp h2{font-family:Cormorant,Georgia,serif;font-weight:400;font-style:italic;font-size:30px;line-height:1}
+a.sp p{font-size:13.5px;line-height:1.5;color:var(--ink2)}
+a.sp .go{margin-top:auto;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid var(--accent);align-self:flex-start;padding-bottom:3px}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:0 0 40px}
+footer a{color:var(--navy)}
+@media (min-width:700px){.list{grid-template-columns:1fr 1fr}a.sp{grid-template-columns:150px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../img/logo-navy.png" alt="Letty's Authentic Mexican Cocina"></a>
+    <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  </header>
+  <p class="eyebrow" style="margin-top:20px">Letty's · Humble, TX</p>
+  <h1><span data-t="h1a"></span><em data-t="h1b"></em></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="list" id="list"></div>
+  <footer>© 2026 Letty's Authentic Mexican Cocina · <a href="../" data-t="menu"></a></footer>
+</div>
+<script>
+/* Para agregar un especial, copia un bloque de SPECIALS. tag: texto corto arriba (o vacío). */
+const SPECIALS=[
+ {img:'../img/hero.webp',href:'https://lettysauthenticmexicancocina.com/reserve/',ext:1,
+  es:{tag:'Todos los días',t:'Reserva tu mesa',d:'Interior o terraza. Cumpleaños, aniversarios y cenas de negocio.',go:'Reservar'},
+  en:{tag:'Every day',t:'Reserve your table',d:'Indoor or patio. Birthdays, anniversaries and business dinners.',go:'Reserve'}},
+ {img:'../img/menu/chilaquiles.webp',href:'../#finde',
+  es:{tag:'Sáb y Dom · 10 AM – 3 PM',t:'Brunch de fin de semana',d:'Chilaquiles, pozole, menudo y mimosas.',go:'Ver menú'},
+  en:{tag:'Sat & Sun · 10 AM – 3 PM',t:'Weekend brunch',d:'Chilaquiles, pozole, menudo and mimosas.',go:'See menu'}},
+ {img:'../img/menu/trompo.webp',href:'../#trompo',
+  es:{tag:'Para dos',t:'Trompo flameado en mesa',d:'Cerdo al pastor del trompo, flameado frente a ti.',go:'Ver platillo'},
+  en:{tag:'Serves two',t:'Tableside trompo',d:'Al pastor pork from the trompo, flambéed in front of you.',go:'See dish'}},
+ {img:'../img/menu/oaxaca-old-fashion.webp',href:'tel:+13466165398',
+  es:{tag:'Diciembre',t:'Fiestas, posadas y catering',d:'Celebra con tu equipo o tu familia. Llámanos para cotizar.',go:'Llamar'},
+  en:{tag:'December',t:'Parties, posadas & catering',d:'Celebrate with your team or family. Call us for a quote.',go:'Call'}},
+ {img:'../img/salon.webp',href:'../jobs/?src=specials',
+  es:{tag:'Estamos contratando',t:'Únete al equipo',d:'Meseros, host, cocina y más. No necesitas experiencia.',go:'Aplicar'},
+  en:{tag:"We're hiring",t:'Join our team',d:'Servers, hosts, kitchen and more. No experience needed.',go:'Apply'}}
+];
+const T={es:{h1a:'Especiales',h1b:'de Letty’s',lead:'Reservas, brunch, eventos y todo lo que pasa esta temporada en Letty’s.',menu:'Ver el menú'},
+         en:{h1a:'Specials',h1b:'at Letty’s',lead:'Reservations, brunch, events and everything happening this season at Letty’s.',menu:'See the menu'}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L=(()=>{try{return localStorage.getItem('lettys-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'es'}})();
+function render(){document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ document.getElementById('list').innerHTML=SPECIALS.map(s=>{const x=s[L];
+  return `<a class="sp" href="${s.href}"${s.ext?' target="_blank" rel="noopener"':''}><img src="${s.img}" alt="" loading="lazy"><div class="b">${x.tag?`<span class="tag">${esc(x.tag)}</span>`:''}<h2>${esc(x.t)}</h2><p>${esc(x.d)}</p><span class="go">${esc(x.go)} →</span></div></a>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('lettys-lang',L)}catch(x){}render()}});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "name": "Letty's · Menú",
+ "short_name": "Letty's",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F1E8",
+ "theme_color": "#F7F1E8",
+ "icons": [{ "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

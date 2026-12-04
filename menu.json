@@ -1,0 +1,993 @@
+{
+ "updated": "2026-12-03",
+ "phone": "(346) 616-5398",
+ "address": "1005 1st St E, Humble, TX 77338",
+ "reserve": "https://lettysauthenticmexicancocina.com/reserve/",
+ "instagram": "https://www.instagram.com/lettysmexicancocina/",
+ "hours": {
+  "es": [
+   "Lun–Jue 11 AM – 9 PM",
+   "Vie 11 AM – 10 PM",
+   "Sáb–Dom 10 AM – 9 PM",
+   "Brunch Sáb–Dom 10 AM – 3 PM"
+  ],
+  "en": [
+   "Mon–Thu 11 AM – 9 PM",
+   "Fri 11 AM – 10 PM",
+   "Sat–Sun 10 AM – 9 PM",
+   "Brunch Sat–Sun 10 AM – 3 PM"
+  ]
+ },
+ "filters": [
+  {
+   "id": "fav",
+   "es": "Favoritos de la casa",
+   "en": "House favorites"
+  },
+  {
+   "id": "share",
+   "es": "Para compartir",
+   "en": "To share"
+  },
+  {
+   "id": "mar",
+   "es": "Del mar",
+   "en": "Seafood"
+  },
+  {
+   "id": "pollo",
+   "es": "Pollo",
+   "en": "Chicken"
+  },
+  {
+   "id": "res",
+   "es": "Res",
+   "en": "Beef"
+  },
+  {
+   "id": "cerdo",
+   "es": "Cerdo",
+   "en": "Pork"
+  },
+  {
+   "id": "picante",
+   "es": "Picante",
+   "en": "Spicy"
+  }
+ ],
+ "categories": [
+  {
+   "id": "entradas",
+   "es": "Entradas",
+   "en": "Starters",
+   "items": [
+    {
+     "id": "botanero",
+     "name": "Plato Botanero",
+     "price": 32,
+     "tags": [
+      "share",
+      "fav"
+     ],
+     "es": "Para la mesa: sopes, flautas, tamales, quesabirrias y elote callejero.",
+     "en": "For the table: sopes, flautas, tamales, quesabirrias and street corn.",
+     "img": "botanero.webp"
+    },
+    {
+     "id": "chile-queso",
+     "name": "Chile con Queso",
+     "price": 10,
+     "img": "chile-con-queso.webp",
+     "tags": [
+      "share"
+     ],
+     "es": "Queso fundido con chiles verdes asados, con totopos.",
+     "en": "Melted cheese with roasted green chiles, served with chips.",
+     "add": [
+      {
+       "es": "Pollo",
+       "en": "Chicken",
+       "price": 2
+      },
+      {
+       "es": "Fajita de res",
+       "en": "Beef fajita",
+       "price": 3
+      },
+      {
+       "es": "Carne molida",
+       "en": "Ground beef",
+       "price": 2
+      }
+     ]
+    },
+    {
+     "id": "guacamole",
+     "name": "Guacamole",
+     "price": 12,
+     "tags": [
+      "share"
+     ],
+     "es": "Guacamole fresco hecho al momento, con totopos.",
+     "en": "Fresh guacamole made to order, with chips."
+    },
+    {
+     "id": "salsa-flight",
+     "name": "Salsa Flight",
+     "price": 10,
+     "tags": [
+      "share",
+      "picante"
+     ],
+     "es": "Tres salsas de la casa: molcajete, morita y tomatillo, con totopos.",
+     "en": "Three house salsas: molcajete, morita and tomatillo, with chips."
+    },
+    {
+     "id": "chicharron-carnudo",
+     "name": "Chicharrón Carnudo",
+     "price": 18,
+     "tags": [
+      "cerdo",
+      "share",
+      "fav"
+     ],
+     "es": "Panceta de cerdo crujiente sobre cama de guacamole.",
+     "en": "Crispy pork belly over a bed of guacamole.",
+     "add": [
+      {
+       "es": "Totopos",
+       "en": "Chips",
+       "price": 3
+      },
+      {
+       "es": "Tortillas de maíz o harina",
+       "en": "Corn or flour tortillas",
+       "price": 3
+      }
+     ],
+     "img": "chicharron.webp"
+    },
+    {
+     "id": "tostadas-atun",
+     "name": "Tostadas de Atún con Salsa Macha",
+     "price": 14,
+     "tags": [
+      "mar",
+      "picante"
+     ],
+     "es": "Tres tostadas de atún aleta amarilla con salsa macha y alioli de habanero.",
+     "en": "Three yellowfin tuna tostadas with salsa macha and habanero aioli.",
+     "img": "tostadas-atun.webp"
+    },
+    {
+     "id": "sopecitos",
+     "name": "Sopecitos",
+     "price": 12,
+     "es": "Tres sopes gruesos con frijoles, lechuga, tomate, queso fresco y crema.",
+     "en": "Three thick corn sopes with beans, lettuce, tomato, queso fresco and crema.",
+     "add": [
+      {
+       "es": "Pollo",
+       "en": "Chicken",
+       "price": 3
+      },
+      {
+       "es": "Fajita de res",
+       "en": "Beef fajita",
+       "price": 4
+      },
+      {
+       "es": "Carne molida",
+       "en": "Ground beef",
+       "price": 3
+      }
+     ]
+    },
+    {
+     "id": "doraditas",
+     "name": "Doraditas de Camarón",
+     "price": 16,
+     "tags": [
+      "mar"
+     ],
+     "es": "Tres tacos dorados de camarón con ensalada de col y cebolla encurtida.",
+     "en": "Three crispy shrimp tacos with slaw and pickled onions.",
+     "img": "doraditas.webp"
+    },
+    {
+     "id": "queso-sarten",
+     "name": "Queso al Sartén",
+     "price": 11,
+     "tags": [
+      "share"
+     ],
+     "es": "Queso fundido en sartén con cuatro tortillas.",
+     "en": "Skillet-melted cheese with four tortillas.",
+     "add": [
+      {
+       "es": "Fajita de pollo",
+       "en": "Chicken fajita",
+       "price": 3
+      },
+      {
+       "es": "Fajita de res",
+       "en": "Beef fajita",
+       "price": 4
+      }
+     ]
+    },
+    {
+     "id": "aguachile-ribeye",
+     "name": "Aguachile de Rib Eye",
+     "price": 22,
+     "tags": [
+      "res",
+      "picante",
+      "fav"
+     ],
+     "es": "Rib eye sellado en salsa de limón y chile.",
+     "en": "Seared rib eye in a lime-chile sauce.",
+     "img": "aguachile-ribeye.webp"
+    }
+   ],
+   "cover": "cover-entradas.webp"
+  },
+  {
+   "id": "sopas",
+   "es": "Sopas y Ensaladas",
+   "en": "Soups & Salads",
+   "items": [
+    {
+     "id": "sopa-tortilla",
+     "name": "Sopa de Tortilla",
+     "confirm": true,
+     "tags": [
+      "pollo"
+     ],
+     "es": "Caldo de pollo de cocción lenta con guajillo y jitomate, tiras de tortilla, panela, aguacate y crema.",
+     "en": "Slow-simmered chicken, guajillo and tomato broth with tortilla strips, panela, avocado and crema.",
+     "add": [
+      {
+       "es": "Pollo",
+       "en": "Chicken",
+       "price": 3
+      }
+     ]
+    },
+    {
+     "id": "crema-chicharron",
+     "name": "Crema de Chicharrón",
+     "price": 18,
+     "tags": [
+      "cerdo"
+     ],
+     "es": "Crema de chicharrón con dos quesadillas fritas.",
+     "en": "Cream of chicharrón soup with two fried quesadillas."
+    },
+    {
+     "id": "cesar-habanero",
+     "name": "Ensalada César Habanero",
+     "price": 14,
+     "tags": [
+      "picante"
+     ],
+     "es": "Lechuga romana, aderezo César de habanero, queso cincho, pepitas y tiras de tortilla.",
+     "en": "Romaine, habanero Caesar dressing, cincho cheese, pumpkin seeds and tortilla strips.",
+     "add": [
+      {
+       "es": "Pollo",
+       "en": "Chicken",
+       "price": 5
+      },
+      {
+       "es": "Camarón",
+       "en": "Shrimp",
+       "price": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mar",
+   "es": "Del Mar",
+   "en": "Seafood",
+   "note": {
+    "es": "Ceviche al gusto: chiltepín y limón, estilo Sinaloa.",
+    "en": "Ceviche your way: chiltepín and lime, Sinaloa style."
+   },
+   "items": [
+    {
+     "id": "pulpo",
+     "name": "Cazuela de Pulpo",
+     "price": 24,
+     "img": "pulpo.webp",
+     "tags": [
+      "mar",
+      "fav"
+     ],
+     "es": "Pulpo al ajo y guajillo, servido con tortillas de maíz azul.",
+     "en": "Garlic and guajillo octopus, served with blue corn tortillas."
+    },
+    {
+     "id": "coctel-camaron",
+     "name": "Cóctel de Camarón",
+     "confirm": true,
+     "tags": [
+      "mar"
+     ],
+     "es": "Clásico cóctel de camarón con jitomate, cebolla, cilantro, jalapeño y salsa cóctel.",
+     "en": "Classic shrimp cocktail with tomato, onion, cilantro, jalapeño and cocktail sauce."
+    },
+    {
+     "id": "aguachile-camaron",
+     "name": "Aguachile de Camarón",
+     "price": 18,
+     "tags": [
+      "mar",
+      "picante",
+      "fav"
+     ],
+     "es": "Camarón en aguachile verde picante.",
+     "en": "Shrimp in a spicy green aguachile.",
+     "img": "aguachile-camaron.webp"
+    },
+    {
+     "id": "ceviche-clasico",
+     "name": "Ceviche Clásico",
+     "price": 18,
+     "tags": [
+      "mar",
+      "fav"
+     ],
+     "es": "Limón, pico de gallo y aguacate.",
+     "en": "Lime, pico de gallo and avocado.",
+     "img": "ceviche-clasico.webp"
+    },
+    {
+     "id": "ceviche-mango",
+     "name": "Ceviche Mango Habanero",
+     "price": 18,
+     "tags": [
+      "mar",
+      "picante"
+     ],
+     "es": "Limón, mango y salsa de habanero.",
+     "en": "Lime, mango and habanero salsa."
+    },
+    {
+     "id": "ceviche-aguachile",
+     "name": "Ceviche Aguachile",
+     "price": 18,
+     "tags": [
+      "mar",
+      "picante"
+     ],
+     "es": "Estilo aguachile con chile serrano.",
+     "en": "Aguachile style with serrano chile."
+    }
+   ]
+  },
+  {
+   "id": "tacos",
+   "es": "Nuestros Tacos",
+   "en": "Our Tacos",
+   "items": [
+    {
+     "id": "tacos-ensenada",
+     "name": "Tacos de Ensenada",
+     "price": 25,
+     "img": "tacos-ensenada.webp",
+     "tags": [
+      "mar",
+      "fav"
+     ],
+     "es": "Mahi-mahi o camarón capeado, con col y alioli de chipotle.",
+     "en": "Battered mahi-mahi or shrimp with cabbage and chipotle aioli."
+    },
+    {
+     "id": "tacos-pastor",
+     "name": "Tacos al Pastor",
+     "price": 18,
+     "img": "tacos-pastor.webp",
+     "tags": [
+      "cerdo",
+      "fav"
+     ],
+     "es": "Cerdo al pastor del trompo con piña y cebolla.",
+     "en": "Pork al pastor from the trompo, with pineapple and onion."
+    },
+    {
+     "id": "tacos-asada",
+     "name": "Tacos de Asada",
+     "price": 20,
+     "img": "tacos-asada.webp",
+     "tags": [
+      "res"
+     ],
+     "es": "Arrachera con cebolla, cilantro y salsa verde.",
+     "en": "Skirt steak with onion, cilantro and salsa verde."
+    },
+    {
+     "id": "tacos-cochinita",
+     "name": "Tacos de Cochinita",
+     "price": 22,
+     "img": "tacos-cochinita.webp",
+     "tags": [
+      "cerdo"
+     ],
+     "es": "Cochinita pibil estilo Yucatán sobre frijol negro, con cebolla morada encurtida.",
+     "en": "Yucatán-style cochinita pibil over black beans, with pickled red onion."
+    },
+    {
+     "id": "tacos-fajita",
+     "name": "Tacos de Fajita de Pollo",
+     "confirm": true,
+     "img": "tacos-fajita.webp",
+     "tags": [
+      "pollo"
+     ],
+     "es": "Fajita de pollo a la parrilla con guacamole, pico de gallo, frijoles charros y salsa.",
+     "en": "Grilled chicken fajita with guacamole, pico de gallo, charro beans and salsa."
+    }
+   ]
+  },
+  {
+   "id": "fuertes",
+   "es": "Platos Fuertes",
+   "en": "Main Plates",
+   "items": [
+    {
+     "id": "chilaquiles",
+     "name": "Chilaquiles con Carne Asada",
+     "price": 22,
+     "img": "chilaquiles.webp",
+     "tags": [
+      "res",
+      "fav"
+     ],
+     "es": "Chilaquiles rojos o verdes con carne asada y frijoles negros.",
+     "en": "Red or green chilaquiles with grilled steak and black beans."
+    },
+    {
+     "id": "chile-relleno",
+     "name": "Chile Relleno",
+     "price": 18,
+     "img": "chile-relleno.webp",
+     "es": "Chile poblano capeado y relleno de queso.",
+     "en": "Battered poblano pepper stuffed with cheese.",
+     "add": [
+      {
+       "es": "Carne molida",
+       "en": "Ground beef",
+       "price": 3
+      }
+     ]
+    },
+    {
+     "id": "suprema",
+     "name": "Suprema de Pollo en Crema Poblana",
+     "price": 22,
+     "img": "suprema.webp",
+     "tags": [
+      "pollo"
+     ],
+     "es": "Pechuga de pollo en salsa cremosa de chile poblano.",
+     "en": "Chicken breast in a creamy poblano sauce."
+    },
+    {
+     "id": "carnitas",
+     "name": "Carnitas de la Casa",
+     "price": 20,
+     "img": "carnitas.webp",
+     "tags": [
+      "cerdo",
+      "fav"
+     ],
+     "es": "Carnitas estilo Michoacán con tortillas de maíz azul.",
+     "en": "Michoacán-style pork carnitas with blue corn tortillas."
+    },
+    {
+     "id": "flautas",
+     "name": "Flautas",
+     "price": 19,
+     "img": "flautas.webp",
+     "tags": [
+      "pollo"
+     ],
+     "es": "Cuatro flautas de tinga de pollo sobre salsa de aguacate.",
+     "en": "Four chicken tinga flautas over avocado sauce."
+    },
+    {
+     "id": "quesadillas",
+     "name": "Quesadillas Letty's",
+     "price": 18,
+     "img": "quesadillas.webp",
+     "tags": [
+      "pollo"
+     ],
+     "es": "Quesadillas fritas de tinga de pollo, con arroz y frijoles.",
+     "en": "Fried chicken tinga quesadillas with rice and beans."
+    },
+    {
+     "id": "mole",
+     "name": "Mole Poblano",
+     "confirm": true,
+     "tags": [
+      "pollo",
+      "fav"
+     ],
+     "es": "Pollo bañado en mole poblano de la casa, con arroz y tres tortillas.",
+     "en": "Chicken in house-made mole poblano, with rice and three tortillas."
+    },
+    {
+     "id": "carne-guisada",
+     "name": "Carne Guisada",
+     "price": 19,
+     "tags": [
+      "res"
+     ],
+     "es": "Res guisada con papas, con arroz y tortillas.",
+     "en": "Braised beef and potatoes, with rice and tortillas."
+    },
+    {
+     "id": "quesabirrias",
+     "name": "Quesabirrias",
+     "price": 21,
+     "tags": [
+      "res",
+      "fav"
+     ],
+     "es": "Tres quesadillas de birria con consomé para remojar.",
+     "en": "Three birria quesadillas with consommé for dipping."
+    },
+    {
+     "id": "hamburguesa",
+     "name": "Hamburguesa Mexicana",
+     "price": 16,
+     "tags": [
+      "res"
+     ],
+     "es": "Doble carne con jamón y tocino, con papas fritas.",
+     "en": "Double patty with ham and bacon, served with fries.",
+     "add": [
+      {
+       "es": "Huevo frito",
+       "en": "Fried egg",
+       "price": 2
+      }
+     ],
+     "img": "hamburguesa.webp"
+    }
+   ]
+  },
+  {
+   "id": "enchiladas",
+   "es": "Enchiladas",
+   "en": "Enchiladas",
+   "items": [
+    {
+     "id": "enmoladas",
+     "name": "Enmoladas",
+     "price": 19,
+     "img": "enmoladas.webp",
+     "tags": [
+      "pollo",
+      "fav"
+     ],
+     "es": "Enchiladas de pollo bañadas en mole poblano.",
+     "en": "Chicken enchiladas covered in mole poblano."
+    },
+    {
+     "id": "enchiladas-verdes",
+     "name": "Enchiladas Verdes",
+     "confirm": true,
+     "img": "enchiladas-verdes.webp",
+     "tags": [
+      "pollo"
+     ],
+     "es": "Rellenas de pollo deshebrado, con salsa verde y queso fundido.",
+     "en": "Filled with shredded chicken, topped with salsa verde and melted cheese."
+    },
+    {
+     "id": "enchiladas-texmex",
+     "name": "Enchiladas Tex-Mex",
+     "price": "16 · 18",
+     "img": "enchiladas-texmex.webp",
+     "es": "Con chili gravy y queso. Queso $16 · pollo o carne molida $18.",
+     "en": "With chili gravy and cheese. Cheese $16 · chicken or ground beef $18."
+    }
+   ]
+  },
+  {
+   "id": "especialidades",
+   "es": "Especialidades",
+   "en": "Specialties",
+   "items": [
+    {
+     "id": "trompo",
+     "name": "Trompo al Pastor",
+     "confirm": true,
+     "img": "trompo.webp",
+     "tags": [
+      "cerdo",
+      "share",
+      "fav"
+     ],
+     "es": "Cerdo adobado en trompo, flameado en tu mesa. Con piña, cebolla, salsas y frijoles charros. Para dos.",
+     "en": "Adobo pork on the trompo, flambéed at your table. With pineapple, onion, salsas and charro beans. Serves two."
+    },
+    {
+     "id": "parrilla",
+     "name": "Parrilla Mexicana",
+     "price": "22.50+",
+     "tags": [
+      "share",
+      "res",
+      "pollo",
+      "fav"
+     ],
+     "es": "Parrilla de fajitas para 1, 2 o 4 personas.",
+     "en": "Sizzling fajita grill for 1, 2 or 4 people.",
+     "sizes": [
+      {
+       "es": "Fajita de pollo",
+       "en": "Chicken fajita",
+       "p": [
+        "22.50",
+        "45",
+        "90"
+       ]
+      },
+      {
+       "es": "Fajita de res",
+       "en": "Beef fajita",
+       "p": [
+        "25",
+        "45",
+        "110"
+       ]
+      },
+      {
+       "es": "Pollo y res",
+       "en": "Chicken & beef",
+       "p": [
+        "25",
+        "45",
+        "100"
+       ]
+      }
+     ],
+     "add": [
+      {
+       "es": "Camarón (1 / 2 / 4)",
+       "en": "Shrimp (1 / 2 / 4)",
+       "price": "5 / 8 / 15"
+      }
+     ]
+    },
+    {
+     "id": "panuchos",
+     "name": "Panuchos de Cochinita Pibil",
+     "price": 18,
+     "tags": [
+      "cerdo"
+     ],
+     "es": "Tres panuchos rellenos de frijol negro con cochinita pibil.",
+     "en": "Three black bean panuchos topped with cochinita pibil."
+    }
+   ]
+  },
+  {
+   "id": "finde",
+   "es": "Sábados y Domingos",
+   "en": "Weekends",
+   "note": {
+    "es": "Solo fines de semana. Brunch de 10 AM a 3 PM.",
+    "en": "Weekends only. Brunch 10 AM – 3 PM."
+   },
+   "items": [
+    {
+     "id": "pozole",
+     "name": "Pozole Verde",
+     "confirm": true,
+     "tags": [
+      "cerdo",
+      "pollo"
+     ],
+     "es": "Pollo, cerdo y maíz cacahuazintle en caldo verde, con tostadas.",
+     "en": "Chicken, pork and hominy in a green broth, served with tostadas."
+    },
+    {
+     "id": "menudo",
+     "name": "Menudo",
+     "price": 18,
+     "tags": [
+      "res"
+     ],
+     "es": "Caldo de pancita de res sazonado, con tres tortillas de maíz.",
+     "en": "Seasoned beef tripe soup with three corn tortillas."
+    }
+   ]
+  },
+  {
+   "id": "sides",
+   "es": "Acompañamientos",
+   "en": "Sides",
+   "cover": "sides.webp",
+   "items": [
+    {
+     "id": "papas",
+     "name": "French Fries",
+     "es_name": "Papas fritas",
+     "price": 4.5,
+     "img": "papas.webp",
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "camote",
+     "name": "Sweet Potato Fries",
+     "es_name": "Papas de camote",
+     "price": 4.5,
+     "img": "camote.webp",
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "arroz",
+     "name": "Rice",
+     "es_name": "Arroz",
+     "price": 3.5,
+     "img": "arroz.webp",
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "frijoles",
+     "name": "Refried Beans",
+     "es_name": "Frijoles refritos",
+     "confirm": true,
+     "img": "frijoles.webp",
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "charros",
+     "name": "Frijoles Charros",
+     "price": 4.5,
+     "es": "Frijoles pintos con tocino.",
+     "en": "Pinto beans with bacon."
+    },
+    {
+     "id": "elote",
+     "name": "Elote",
+     "price": 4.5,
+     "es": "Elote asado con crema, cotija y chile.",
+     "en": "Grilled corn with crema, cotija and chile."
+    },
+    {
+     "id": "salsa",
+     "name": "Salsa",
+     "price": 3.5,
+     "es": "",
+     "en": ""
+    }
+   ]
+  },
+  {
+   "id": "bebidas",
+   "es": "Bebidas",
+   "en": "Drinks",
+   "items": [
+    {
+     "id": "aguas",
+     "name": "Aguas Frescas",
+     "price": 4.5,
+     "es": "Limonada o jamaica. Rellenar +$2.25.",
+     "en": "Limeade or hibiscus. Refill +$2.25."
+    },
+    {
+     "id": "coca",
+     "name": "Coca-Cola Mexicana",
+     "price": 4.5,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "jarritos",
+     "name": "Jarritos",
+     "price": 4.5,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "te",
+     "name": "Iced Tea",
+     "price": 3.5,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "cafe",
+     "name": "Coffee",
+     "es_name": "Café",
+     "price": 3.5,
+     "es": "",
+     "en": ""
+    }
+   ]
+  },
+  {
+   "id": "barra",
+   "es": "La Barra",
+   "en": "The Bar",
+   "note": {
+    "es": "Solo mayores de 21 años.",
+    "en": "21+ only."
+   },
+   "items": [
+    {
+     "id": "oaxaca",
+     "name": "Oaxaca Old Fashion",
+     "price": 17,
+     "img": "oaxaca-old-fashion.webp",
+     "tags": [
+      "fav"
+     ],
+     "es": "Old fashioned ahumado en la barra, con alma de Oaxaca.",
+     "en": "A smoked old fashioned finished at the bar, with Oaxacan soul."
+    },
+    {
+     "id": "patrona",
+     "name": "La Patrona Clásica",
+     "price": 14,
+     "img": "patrona.webp",
+     "es": "La margarita clásica de la casa.",
+     "en": "The house classic margarita."
+    },
+    {
+     "id": "fuego",
+     "name": "Fuego de Agave",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "jamaica-coctel",
+     "name": "Margarita de Jamaica",
+     "confirm": true,
+     "es": "Tequila Lalo Silver, Cointreau, limón y té de jamaica. Floral y ligeramente ácida.",
+     "en": "Lalo Silver tequila, Cointreau, lime and hibiscus tea. Floral and slightly tart.",
+     "img": "jamaica-coctel.webp"
+    },
+    {
+     "id": "mala-margarita",
+     "name": "La Mala Margarita",
+     "price": 14,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "diosa",
+     "name": "La Diosa",
+     "price": 16,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "zarzamora",
+     "name": "Zarzamora",
+     "price": 19,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "paloma-real",
+     "name": "Paloma Real",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "paloma-tropical",
+     "name": "Paloma Tropical",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "paloma-norte",
+     "name": "Paloma del Norte",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "smoky-paloma",
+     "name": "Smoky Paloma",
+     "price": 16,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "sangria-blanca",
+     "name": "Letty's White Sangria",
+     "price": 16,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "sangria-roja",
+     "name": "Letty's Red Sangria",
+     "price": 16,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "bloody",
+     "name": "Bloody Mary",
+     "price": 14,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "acapulco",
+     "name": "Acapulco Martini",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "mex-martini",
+     "name": "Mexican Martini",
+     "price": 14,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "mala-martini",
+     "name": "La Mala Martini",
+     "price": 14,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "mojito",
+     "name": "Mojito",
+     "price": 13,
+     "es": "Clásico, mango, guayaba, coco, guanábana o zarzamora.",
+     "en": "Classic, mango, guava, coconut, soursop or blackberry."
+    },
+    {
+     "id": "mimosa",
+     "name": "Mimosa",
+     "confirm": true,
+     "es": "Guayaba, toronja, naranja, granada o guanábana.",
+     "en": "Guava, grapefruit, orange, pomegranate or soursop."
+    },
+    {
+     "id": "carajillo",
+     "name": "Carajillo",
+     "confirm": true,
+     "es": "Espresso intenso con Licor 43.",
+     "en": "Bold espresso with Licor 43."
+    },
+    {
+     "id": "cafe-churros",
+     "name": "Café y Churros",
+     "price": 15,
+     "es": "",
+     "en": ""
+    },
+    {
+     "id": "alma-mezcal",
+     "name": "Alma de Mezcal",
+     "price": 15,
+     "es": "",
+     "en": ""
+    }
+   ]
+  }
+ ]
+}
