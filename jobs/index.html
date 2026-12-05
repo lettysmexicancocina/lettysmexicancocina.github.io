@@ -21,8 +21,8 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--page)}
 body{font-family:"Work Sans",-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:150px;position:relative}
-.bg{position:fixed;inset:0;z-index:-1;background:var(--page) center top/cover no-repeat}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,244,242,.35) 0%,rgba(248,244,242,.62) 45%,rgba(248,244,242,.78) 100%)}
+.bg{position:fixed;inset:-40px;z-index:-1;background:var(--page) center/cover no-repeat;filter:blur(18px) saturate(1.15);transform:scale(1.06)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,241,232,.42) 0%,rgba(247,241,232,.58) 45%,rgba(247,241,232,.72) 100%)}
 .wrap{max-width:560px;margin:0 auto;padding:22px 18px 0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{max-width:150px;max-height:80px}
@@ -50,8 +50,13 @@ h1{font-family:IS;font-weight:400;color:var(--title);font-size:62px;line-height:
 .chips.bad{box-shadow:0 0 0 2px var(--bad);padding:6px}
 .f{display:block;margin-bottom:12px}
 .f span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px 2px;font-weight:700}
-.f input,.f textarea{width:100%;border:1.5px solid var(--edge);background:var(--glass);border-radius:14px;padding:14px 15px;font-size:16px;font-family:inherit;color:var(--ink);outline:none}
-.f input:focus,.f textarea:focus{border-color:var(--accent);background:var(--glass2)}
+.f input,.f textarea{width:100%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:14px 15px;font-size:16px;font-family:inherit;color:var(--ink);outline:none;transition:background .25s,border-color .25s,box-shadow .25s}
+.f input::placeholder,.f textarea::placeholder{color:rgba(6,0,100,.38)}
+.f input:focus,.f textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.62);box-shadow:0 0 0 4px rgba(245,106,29,.16)}
+.f.ok input,.f.ok textarea{border-color:#2E8B57}
+.f.ok>span::after{content:" ✓";color:#2E8B57;letter-spacing:0}
+.chips:has(.chip.on)~*{}
+
 .f.bad input,.f.bad textarea{border-color:var(--bad);background:rgba(255,235,232,.7)}
 .f textarea{min-height:110px;resize:vertical}
 .count{display:block;text-align:right;font-size:12px;color:var(--mute);margin:4px 4px 0}
@@ -151,7 +156,7 @@ const CONFIG = {
   short: "Letty's",                            // nombre corto para las frases
   title: { en: 'Join Our Team', es: 'Únete al Equipo' },
   logo: '../img/logo-color.png',                     // si no existe, se muestra el nombre en texto
-  background: '',                              // ej. '../img/bg.jpg' (foto del flyer). Vacío = fondo liso
+  background: '../img/hero.webp',               // foto de fondo (se desenfoca sola). Vacío = fondo liso
   colors: { accent: '#F56A1D', accentDark: '#C94F0E', title: '#060064', ink: '#060064', page: '#F7F1E8' },
   instagram: '@lettysmexicancocina',                  // mensajes de error, "cerrado" y botón "Síguenos" al final
   api: 'https://script.google.com/macros/s/AKfycbyRHI6cvfaya_eSYGjVN5HgEtyUo2awGRGObWutzOAhm89atT0Y2D1qRao-L6TcmWhqUA/exec',  // link /exec del Apps Script
@@ -280,7 +285,17 @@ document.addEventListener('click',e=>{
     else pick[g]=pick[g]===v?'':v;
     clearBad(b.closest('.chips'));render();saveDraft()}
 });
-FIELDS.forEach(k=>$(k).addEventListener('input',()=>{clearBad($(k).closest('.f'));saveDraft()}));
+const VALID={name:v=>v.trim().length>=3&&/\s\S/.test(v.trim()),phone:v=>phoneDigits(v).length>=10,email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),why:v=>v.trim().length>=10};
+function live(k){const el=$(k),f=el.closest('.f');f.classList.toggle('ok',VALID[k](el.value));clearBad(f)}
+function fmtLive(el){const raw=el.value;if(raw.startsWith('+'))return;let d=raw.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);
+  let o=d;if(d.length>6)o=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;else if(d.length>3)o=`(${d.slice(0,3)}) ${d.slice(3)}`;else if(d.length)o=`(${d}`;
+  if(o!==raw&&el.selectionStart===raw.length)el.value=o}
+FIELDS.forEach(k=>$(k).addEventListener('input',e=>{
+  if(k==='phone'&&e.inputType!=='deleteContentBackward')fmtLive($(k));
+  if(k==='name'){const el=$(k),pos=el.selectionStart;el.value=el.value.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());el.setSelectionRange(pos,pos)}
+  live(k);saveDraft()}));
+$('email').addEventListener('blur',()=>{$('email').value=$('email').value.trim().toLowerCase();live('email')});
+FIELDS.forEach(k=>{if($(k).value)live(k)});
 $('consent').addEventListener('change',()=>clearBad($('consentbox')));
 $('backlink').addEventListener('click',e=>{
   try{ if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){e.preventDefault();history.back();} }catch(x){}
