@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift Cards · Letty's Authentic Mexican Cocina</title>
+<meta name="description" content="Regala Letty's esta Navidad. Gift cards de $25, $50 y $100, y un bono para ti en las de $50 y $100. Humble, TX.">
+<meta property="og:title" content="Gift Cards · Letty's Authentic Mexican Cocina">
+<meta property="og:description" content="Regala Letty's. Compra $50 y recibe $10 para ti. Compra $100 y recibe $20.">
+<meta property="og:image" content="../img/share.jpg">
+<meta name="theme-color" content="#0F1C12">
+<link rel="icon" href="../img/logo-lettys-2.png">
+<style>
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../fonts/work-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+/* Temporada navideña: verde profundo + dorado. Botones y paneles transparentes; al pasar, blanco. */
+:root{--green:#0F1C12;--green2:#16281B;--gold:#E2BF7A;--cream:#F7F1E8;--mute:rgba(247,241,232,.72);--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.28)}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--green);color:var(--cream);font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* botón base: transparente → blanco */
+.gl{font:inherit;color:var(--cream);background:var(--glass);border:1px solid var(--edge);border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.gl:hover,.gl:focus-visible,.gl.on{background:#fff;color:var(--green);border-color:#fff}
+.gl:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(100svh,900px);padding:max(16px,env(safe-area-inset-top)) 20px 0;display:flex;flex-direction:column;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/navidad-bg.webp) center bottom/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,28,18,.55) 0%,rgba(15,28,18,0) 30%,rgba(15,28,18,0) 82%,var(--green) 100%)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;width:100%;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.lang{display:flex;padding:3px;gap:2px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lang button{border:0;padding:8px 12px;font-size:11.5px;font-weight:600;letter-spacing:.16em;background:transparent}
+.head{text-align:center;margin:clamp(34px,7vh,70px) auto 0;max-width:620px}
+.logo{width:92px;margin:0 auto 18px;display:block}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(54px,11vw,92px);line-height:.9;margin:14px 0 16px;text-wrap:balance}
+h1 em{display:block;font-style:italic;color:var(--gold)}
+.lead{color:var(--mute);font-size:16px;line-height:1.55;max-width:30em;margin:0 auto}
+@media (min-width:760px){.hero{min-height:1180px}.shop{padding-bottom:150px}}
+</style>
+<header class="hero">
+  <div class="top">
+    <a class="gl back" href="../specials/">← <span data-t="back"></span></a>
+    <div class="lang"><button class="gl" data-l="en">EN</button><button class="gl" data-l="es">ES</button></div>
+  </div>
+  <div class="head">
+    <img class="logo" src="../img/logo-blanco.png" alt="Letty's Authentic Mexican Cocina">
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <h1><span data-t="h1a"></span><em data-t="h1b"></em></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+
+<style>
+.shop{width:100%;max-width:520px;margin:auto auto 0;padding:40px 0 clamp(60px,9vh,110px)}
+.ctl{max-width:520px;margin:-24px auto 0;padding:0 20px;position:relative}
+.fan{position:relative;aspect-ratio:1.45;margin:0 4%}
+.fan button{position:absolute;left:0;top:0;width:88%;padding:0;border:0;background:none;cursor:pointer;border-radius:4.2%/6.6%;
+ transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s;filter:drop-shadow(0 24px 26px rgba(0,0,0,.55))}
+.fan img{display:block;width:100%;height:auto;border-radius:inherit}
+.fan button[data-p="0"]{transform:translate(1%,26%) rotate(-7deg);z-index:1}
+.fan button[data-p="1"]{transform:translate(13%,4%) rotate(5deg);z-index:2}
+.fan button[data-p="2"]{transform:translate(7%,15%) rotate(-1deg);z-index:3}
+.fan button[data-p="2"]{filter:drop-shadow(0 34px 34px rgba(0,0,0,.7))}
+.fan button:not([data-p="2"]):hover{filter:drop-shadow(0 24px 26px rgba(0,0,0,.55)) brightness(1.06)}
+.chip{position:absolute;right:2%;top:-4%;z-index:5;background:var(--gold);color:var(--green);border-radius:999px;padding:8px 13px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.chip.off{opacity:0;transform:translateY(-6px)}
+.note{font-size:11px;color:var(--mute);text-align:center;margin-top:16px;letter-spacing:.04em}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 12px}
+.opt{border-radius:16px;padding:14px 6px 12px;text-align:center;position:relative}
+.opt .v{display:block;font-family:Cormorant,Georgia,serif;font-size:34px;line-height:1}
+.opt .b{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold);margin-top:6px;min-height:14px;transition:color .25s}
+.opt:hover .b,.opt.on .b{color:#7A5A1E}
+.opt .pop{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--green);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.buy{display:flex;justify-content:center;width:100%;padding:17px 20px;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.pending{display:none;font-size:12px;text-align:center;margin-top:10px;color:var(--gold)}
+.fine{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px;line-height:1.5}
+.fine a{color:var(--cream)}
+</style>
+  <div class="shop">
+    <div class="fan" id="fan"><span class="chip" id="cardBonus"></span></div>
+  </div>
+</header>
+<div class="ctl">
+    <div class="pick" id="pick" role="radiogroup"></div>
+    <a class="gl buy" id="buy" target="_blank" rel="noopener"></a>
+    <p class="pending" id="pending" data-t="pending"></p>
+    <p class="fine"><span data-t="fine"></span> <a id="bal" target="_blank" rel="noopener" data-t="balance"></a></p>
+</div>
+
+
+<style>
+.band{max-width:1100px;margin:0 auto;padding:clamp(40px,6vw,72px) 20px}
+h2{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(36px,6vw,50px);line-height:1;text-align:center;text-wrap:balance}
+h2 em{font-style:italic;color:var(--gold)}
+.panel{background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:20px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.steps{display:grid;gap:12px;margin-top:26px}
+.step{padding:20px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+.step .n{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:42px;line-height:.8;color:var(--gold);grid-row:span 2}
+.step h3{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.step p{font-size:14.5px;line-height:1.5;color:var(--mute)}
+.bonusbox{padding:32px 24px;display:grid;gap:22px;text-align:center}
+.bonusbox p{color:var(--mute);font-size:15.5px;line-height:1.55;max-width:32em;margin:0 auto}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;width:100%;margin:0 auto}
+.tier{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px}
+.tier .a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.tier .g{font-family:Cormorant,Georgia,serif;font-size:40px;line-height:1;margin-top:6px}
+.tier .g em{font-style:italic;color:var(--gold)}
+.terms{font-size:12px;line-height:1.65;color:var(--mute);border-top:1px solid rgba(255,255,255,.14);padding-top:20px;max-width:760px;margin:0 auto}
+.terms b{color:var(--cream);font-weight:600}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:0 20px 44px}
+footer a{color:var(--cream)}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.bonusbox{padding:44px}}
+</style>
+<section class="band">
+  <h2><span data-t="howA"></span> <em data-t="howB"></em></h2>
+  <div class="steps" id="steps"></div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="panel bonusbox">
+    <p class="eyebrow" data-t="bEyebrow"></p>
+    <h2><span data-t="bA"></span> <em data-t="bB"></em></h2>
+    <p data-t="bText"></p>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0"><div class="terms" id="terms"></div></section>
+<footer>© 2026 Letty's Authentic Mexican Cocina · Humble, TX · <a href="../" data-t="menu"></a></footer>
+
+<script>
+{
+/* ====== CONFIGURACIÓN DEL SPECIAL (editar aquí) ======
+   TOAST_URL: link "Buy E-Gift Cards" de Toast Web (Finance > Payments > Gift cards > Gift card setup).
+   Mientras esté vacío, el botón muestra el aviso de compra "muy pronto".                     */
+const TOAST_URL='';
+const AMOUNTS=[{v:25,bonus:0},{v:50,bonus:10,pop:1},{v:100,bonus:20}];
+const BUY_UNTIL={es:'31 de diciembre de 2026',en:'December 31, 2026'};
+const USE_BONUS={es:'del 2 de enero al 31 de marzo de 2027',en:'January 2 – March 31, 2027'};
+/* ===================================================== */
+const T={
+ es:{back:'Volver',eyebrow:'Regalos de temporada',h1a:'Regala',h1b:'Letty’s',
+  lead:'Una gift card digital que llega por email o mensaje de texto en minutos. Una cena, un brunch o unas margaritas en el patio: el regalo que sí se disfruta.',
+  buy:v=>`Comprar gift card de $${v} →`,pending:'La compra en línea abre muy pronto.',
+  fine:'Pago seguro con Toast.',balance:'Consultar saldo',
+  most:'Más popular',plus:b=>`+ $${b} para ti`,bonusChip:b=>`+ $${b} bono`,
+  howA:'Así de',howB:'fácil',
+  steps:[['Elige','Escoge $25, $50 o $100 y escribe a quién va dirigida.'],['Envía','Toast la manda por correo o texto, al instante o en la fecha que elijas.'],['Disfruta','Se usa en Letty’s: comida, bar, brunch y patio.']],
+  bEyebrow:'Solo esta temporada',bA:'Uno para ellos,',bB:'uno para ti',
+  bText:'Por cada gift card de $50 o $100 que compres en línea, te regalamos un bono para que vuelvas a celebrar en enero.',
+  tierA:v=>`Compras $${v}`,
+  terms:()=>`<b>Términos.</b> Promoción válida en compras en línea de gift cards de Letty’s hasta el ${BUY_UNTIL.es}. El bono se envía al correo del comprador y es válido ${USE_BONUS.es}; no tiene valor en efectivo, no es acumulable con otras promociones y no aplica a propinas, impuestos ni pedidos de terceros (DoorDash, Uber Eats, Grubhub). Las gift cards pagadas no vencen y no tienen cargos. Válido solo en Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  menu:'Ver el menú'},
+ en:{back:'Back',eyebrow:'Holiday gifts',h1a:'Give',h1b:'Letty’s',
+  lead:'A digital gift card delivered by email or text in minutes. A dinner, a brunch or margaritas on the patio: the gift they’ll actually enjoy.',
+  buy:v=>`Buy a $${v} gift card →`,pending:'Online purchase opens very soon.',
+  fine:'Secure checkout with Toast.',balance:'Check balance',
+  most:'Most popular',plus:b=>`+ $${b} for you`,bonusChip:b=>`+ $${b} bonus`,
+  howA:'It’s that',howB:'easy',
+  steps:[['Choose','Pick $25, $50 or $100 and add who it’s for.'],['Send','Toast delivers it by email or text, right away or on the date you choose.'],['Enjoy','Use it at Letty’s: food, bar, brunch and patio.']],
+  bEyebrow:'This season only',bA:'One for them,',bB:'one for you',
+  bText:'For every $50 or $100 gift card you buy online, we’ll send you a bonus so you can come back and celebrate in January.',
+  tierA:v=>`Buy $${v}`,
+  terms:()=>`<b>Terms.</b> Valid on online Letty’s gift card purchases through ${BUY_UNTIL.en}. Bonus is emailed to the purchaser and valid ${USE_BONUS.en}; no cash value, cannot be combined with other offers, not valid on tips, tax or third-party orders (DoorDash, Uber Eats, Grubhub). Paid gift cards never expire and carry no fees. Valid only at Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  menu:'See the menu'}
+};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=(()=>{try{return localStorage.getItem('lettys-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'es'}})();
+let SEL=(()=>{const q=+new URLSearchParams(location.search).get('monto');return AMOUNTS.some(a=>a.v===q)?q:50})();
+const $=id=>document.getElementById(id);
+function render(){const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('pick').innerHTML=AMOUNTS.map(a=>`<button class="gl opt${a.v===SEL?' on':''}" role="radio" aria-checked="${a.v===SEL}" data-v="${a.v}">${a.pop?`<span class="pop">${esc(t.most)}</span>`:''}<span class="v">$${a.v}</span><span class="b">${a.bonus?esc(t.plus(a.bonus)):''}</span></button>`).join('');
+ const a=AMOUNTS.find(x=>x.v===SEL);
+ const order=AMOUNTS.map(x=>x.v).filter(v=>v!==SEL);order.push(SEL);
+ const fan=$('fan');AMOUNTS.forEach(x=>{let el=fan.querySelector(`[data-c="${x.v}"]`);
+  if(!el){el=document.createElement('button');el.dataset.c=x.v;el.innerHTML=`<img src="../img/giftcards/card-${x.v}.webp" alt="">`;fan.appendChild(el)}
+  el.dataset.p=order.indexOf(x.v);el.setAttribute('aria-label',`Gift card $${x.v}`)});
+ $('cardBonus').textContent=a.bonus?t.bonusChip(a.bonus):'';$('cardBonus').classList.toggle('off',!a.bonus);
+ $('buy').textContent=t.buy(a.v);$('buy').href=TOAST_URL||'#';
+ $('pending').style.display=TOAST_URL?'none':'block';
+ $('bal').href=TOAST_URL||'#';$('bal').style.display=TOAST_URL?'':'none';
+ $('steps').innerHTML=t.steps.map((s,i)=>`<div class="panel step"><span class="n">${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+ $('tiers').innerHTML=AMOUNTS.filter(x=>x.bonus).map(x=>`<div class="tier"><div class="a">${esc(t.tierA(x.v))}</div><div class="g">+ <em>$${x.bonus}</em></div></div>`).join('');
+ $('terms').innerHTML=t.terms();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('lettys-lang',L)}catch(x){}render();return}
+ const o=e.target.closest('.opt');if(o){SEL=+o.dataset.v;render();return}
+ const c=e.target.closest('[data-c]');if(c){SEL=+c.dataset.c;render();return}
+ if(e.target.closest('#buy')&&!TOAST_URL)e.preventDefault();
+});
+render();
+}
+</script>
+</body>
+</html>
