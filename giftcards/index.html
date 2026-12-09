@@ -164,30 +164,30 @@ const T={
  es:{back:'Volver',eyebrow:'Regalos de temporada',h1a:'Regala',h1b:'Letty’s',
   lead:'Una gift card de Letty’s que te enviamos por email al momento o te imprimimos para envolver. Una cena, un brunch o unas margaritas en la terraza: el regalo que sí se disfruta.',
   buy:v=>`Pide tu gift card de $${v} en Letty’s`,
-  fine:'Se compra en el restaurante o llamando al (346) 616-5398.',balance:'Consultar saldo',
-  sEyebrow:'¿Ya tienes una?',sA:'Consulta tu',sB:'saldo',sBtn:'Ver saldo',sSoon:'La consulta de saldo se activa muy pronto.',sWait:'Buscando…',
-  sRes:(r)=>`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Saldo de tu bono':'Saldo disponible'}${r.estado!=='Activa'?' · '+r.estado:''}${r.desde?`<br>Válido del ${r.desde} al ${r.hasta}`:''}`,
+  fine:'Se compra en el restaurante o llamando al (346) 616-5398.',balance:'Verificar mi gift card',
+  sEyebrow:'¿Ya tienes una?',sA:'Verifica tu',sB:'gift card',sBtn:'Verificar',sSoon:'La verificación se activa muy pronto.',sWait:'Buscando…',
+  sRes:(r)=>r.estado==='Usada'?`<b>Usada</b>Esta gift card ya se canjeó.`:r.estado==='Sin activar'?`<b>Sin activar</b>Se activa al comprarla en caja.`:`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Tu bono está listo':'Lista para usar completa en una visita'}${r.desde?`<br>Válido del ${r.desde} al ${r.hasta}`:''}`,
   most:'Más popular',plus:b=>`+ $${b} para ti`,bonusChip:b=>`+ $${b} bono`,
   howA:'Así de',howB:'fácil',
-  steps:[['Pídela','En caja o con tu mesero: elige $25, $50 o $100 y dinos para quién es.'],['Recíbela','Te la enviamos por email al momento, o te la imprimimos para regalar.'],['Disfruta','Úsala en Letty’s: comida, bar, brunch y terraza.']],
+  steps:[['Pídela','En caja o con tu mesero: elige $25, $50 o $100 y dinos para quién es.'],['Recíbela','Te la enviamos por email al momento, o te la imprimimos para regalar.'],['Disfruta','Úsala completa en una visita a Letty’s: comida, bar, brunch y terraza.']],
   bEyebrow:'Solo esta temporada',bA:'Uno para ellos,',bB:'uno para ti',
   bText:'Por cada gift card de $50 o $100 que compres, te regalamos un bono para que vuelvas a celebrar en enero.',
   tierA:v=>`Compras $${v}`,
-  terms:()=>`<b>Términos.</b> Promoción válida en compras de gift cards en Letty’s hasta el ${BUY_UNTIL.es}. El bono se entrega al comprador por email o impreso y es válido ${USE_BONUS.es}; no tiene valor en efectivo, no es acumulable con otras promociones y no aplica a propinas, impuestos ni pedidos de terceros (DoorDash, Uber Eats, Grubhub). Las gift cards pagadas no vencen y no tienen cargos. Válido solo en Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  terms:()=>`<b>Términos.</b> Promoción válida en compras de gift cards en Letty’s hasta el ${BUY_UNTIL.es}. El bono se entrega al comprador por email o impreso y es válido ${USE_BONUS.es}; no tiene valor en efectivo, no es acumulable con otras promociones y no aplica a propinas, impuestos ni pedidos de terceros (DoorDash, Uber Eats, Grubhub). Cada gift card y cada bono se usan completos en una sola visita; no se da cambio ni queda saldo. Las gift cards pagadas no vencen y no tienen cargos. Válido solo en Letty’s Authentic Mexican Cocina, Humble, TX.`,
   menu:'Ver el menú'},
  en:{back:'Back',eyebrow:'Holiday gifts',h1a:'Give',h1b:'Letty’s',
   lead:'A Letty’s gift card, emailed right away or printed so you can wrap it. A dinner, a brunch or margaritas on the terrace: the gift they’ll actually enjoy.',
   buy:v=>`Get your $${v} gift card at Letty’s`,
-  fine:'Buy it at the restaurant or call (346) 616-5398.',balance:'Check balance',
-  sEyebrow:'Already have one?',sA:'Check your',sB:'balance',sBtn:'Check',sSoon:'Balance check is coming very soon.',sWait:'Looking…',
-  sRes:(r)=>`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Bonus balance':'Available balance'}${r.estado!=='Activa'?' · '+r.estado:''}${r.desde?`<br>Valid ${r.desde} – ${r.hasta}`:''}`,
+  fine:'Buy it at the restaurant or call (346) 616-5398.',balance:'Check my gift card',
+  sEyebrow:'Already have one?',sA:'Check your',sB:'gift card',sBtn:'Check',sSoon:'Gift card check is coming very soon.',sWait:'Looking…',
+  sRes:(r)=>r.estado==='Usada'?`<b>Used</b>This gift card has been redeemed.`:r.estado==='Sin activar'?`<b>Not active</b>It’s activated when purchased at the register.`:`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Your bonus is ready':'Ready to use in full in one visit'}${r.desde?`<br>Valid ${r.desde} – ${r.hasta}`:''}`,
   most:'Most popular',plus:b=>`+ $${b} for you`,bonusChip:b=>`+ $${b} bonus`,
   howA:'It’s that',howB:'easy',
-  steps:[['Ask for it','At the register or with your server: pick $25, $50 or $100 and tell us who it’s for.'],['Get it','We email it right away, or print it so you can wrap it.'],['Enjoy','Use it at Letty’s: food, bar, brunch and terrace.']],
+  steps:[['Ask for it','At the register or with your server: pick $25, $50 or $100 and tell us who it’s for.'],['Get it','We email it right away, or print it so you can wrap it.'],['Enjoy','Use the full amount in one visit to Letty’s: food, bar, brunch and terrace.']],
   bEyebrow:'This season only',bA:'One for them,',bB:'one for you',
   bText:'For every $50 or $100 gift card you buy, we’ll send you a bonus so you can come back and celebrate in January.',
   tierA:v=>`Buy $${v}`,
-  terms:()=>`<b>Terms.</b> Valid on Letty’s gift card purchases through ${BUY_UNTIL.en}. Bonus is given to the purchaser by email or printed and valid ${USE_BONUS.en}; no cash value, cannot be combined with other offers, not valid on tips, tax or third-party orders (DoorDash, Uber Eats, Grubhub). Paid gift cards never expire and carry no fees. Valid only at Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  terms:()=>`<b>Terms.</b> Valid on Letty’s gift card purchases through ${BUY_UNTIL.en}. Bonus is given to the purchaser by email or printed and valid ${USE_BONUS.en}; no cash value, cannot be combined with other offers, not valid on tips, tax or third-party orders (DoorDash, Uber Eats, Grubhub). Each gift card and bonus is used in full in one visit; no change or remaining balance is given. Paid gift cards never expire and carry no fees. Valid only at Letty’s Authentic Mexican Cocina, Humble, TX.`,
   menu:'See the menu'}
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,7 +217,7 @@ document.addEventListener('click',e=>{
 $('fSaldo').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],o=$('sOut');
  const raw=$('sCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const c=raw.length===11?`${raw.slice(0,3)}-${raw.slice(3,7)}-${raw.slice(7)}`:raw;$('sCode').value=c;if(!c)return;
  const staff=`<a class="staff" href="caja/?codigo=${encodeURIComponent(c)}">${L==='es'?'Equipo de Letty’s: cobrar esta tarjeta →':'Letty’s team: charge this card →'}</a>`;
- if(!API_URL){const D={'LTY-DEMO-1001':{ok:true,tipo:'Gift card',saldo:25,estado:'Activa'},'LTY-DEMO-5001':{ok:true,tipo:'Gift card',saldo:50,estado:'Activa'},'LTY-DEMO-B010':{ok:true,tipo:'Bono',saldo:10,estado:'Activa',desde:'2027-01-02',hasta:'2027-03-31'}};
+ if(!API_URL){const D={'LTY-DEMO-1001':{ok:true,tipo:'Gift card',saldo:0,estado:'Usada'},'LTY-DEMO-5001':{ok:true,tipo:'Gift card',saldo:50,estado:'Activa'},'LTY-DEMO-B010':{ok:true,tipo:'Bono',saldo:10,estado:'Activa',desde:'2027-01-02',hasta:'2027-03-31'}};
   const r=D[c]||(/^LTY-DEMO-000\d$/.test(c)?{ok:true,tipo:'Gift card',saldo:0,estado:'Sin activar'}:null);
   o.innerHTML=r?t.sRes(r)+'<br><small>(demo)</small>'+staff:esc(t.sSoon);return}
  o.textContent=t.sWait;
