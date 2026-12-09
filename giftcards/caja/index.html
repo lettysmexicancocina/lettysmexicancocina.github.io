@@ -29,8 +29,8 @@ h1 em{color:var(--gold)}
 .gl:hover,.gl:focus-visible,.gl.on{background:#fff;color:var(--g);border-color:#fff}
 .gl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .gl:disabled{opacity:.45;cursor:not-allowed}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 18px}
-.tabs button{padding:14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 18px}
+.tabs button{padding:13px 6px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .panel{background:var(--glass);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
 label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
 label small{text-transform:none;letter-spacing:0;font-weight:400}
@@ -69,6 +69,16 @@ th{font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.1em;text-tra
 td.n{text-align:right;white-space:nowrap}
 .login{max-width:380px;margin:40px auto 0}
 .hide{display:none!important}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.mode button{padding:11px;font-size:12px;font-weight:600;letter-spacing:.08em}
+.find.f3{grid-template-columns:1fr auto auto}
+#scan{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:grid;place-items:center;padding:20px}
+#scan.hide{display:none}
+.sbox{position:relative;width:min(92vw,460px);text-align:center}
+.sbox video{width:100%;border-radius:16px;background:#000;display:block;aspect-ratio:1;object-fit:cover}
+.sframe{position:absolute;left:18%;right:18%;top:0;aspect-ratio:1;margin-top:calc((min(92vw,460px)*.18));border:3px solid var(--gold);border-radius:14px;pointer-events:none}
+.sbox p{margin:12px 0;color:var(--mute);font-size:14px}
+.sbox button{padding:12px 26px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 /* impresión de la tarjeta */
 #print{display:none}
 @media print{
@@ -82,6 +92,12 @@ td.n{text-align:right;white-space:nowrap}
  #print .pcode{font-family:Menlo,Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:3px;margin:12px 0 4px}
  #print .note{font-size:12px;color:#444;line-height:1.5;margin-top:10px}
  #print .pb{margin-top:.45in;border-top:1px dashed #999;padding-top:.25in}
+ #print .sheet{display:grid;grid-template-columns:repeat(2,3.375in);grid-auto-rows:2.125in;gap:.14in .3in;justify-content:center}
+ #print .back{border:1px dashed #bbb;border-radius:.12in;padding:.14in .16in;display:grid;grid-template-columns:1fr 1.05in;gap:.1in;align-items:center;break-inside:avoid;font-family:'Work Sans',Arial,sans-serif}
+ #print .back svg{width:1.05in;height:1.05in;display:block}
+ #print .back .bn{font-family:Menlo,Consolas,monospace;font-weight:700;font-size:13pt;letter-spacing:.04em;margin:.04in 0}
+ #print .back .bt{font-size:6.6pt;line-height:1.35;color:#333}
+ #print .back .bh{font-size:6.5pt;letter-spacing:.22em;font-weight:600}
 }
 </style>
 </head>
@@ -107,23 +123,28 @@ td.n{text-align:right;white-space:nowrap}
 
   <!-- APP -->
   <section id="vApp" class="hide">
-    <div class="tabs"><button class="gl on" data-tab="vender">Vender</button><button class="gl" data-tab="cobrar">Verificar y cobrar</button></div>
+    <div class="tabs"><button class="gl on" data-tab="vender">Vender</button><button class="gl" data-tab="cobrar">Verificar y cobrar</button><button class="gl" data-tab="lote">Tarjetas físicas</button></div>
 
     <!-- VENDER -->
     <div id="tVender">
       <form class="panel" id="fVender" novalidate>
+        <div class="mode"><button type="button" class="gl on" data-mode="digital">Digital · por email</button><button type="button" class="gl" data-mode="fisica">Tarjeta física</button></div>
+        <div id="fisBox" class="hide">
+          <label for="vCard">Número de la tarjeta física</label>
+          <div class="find"><input id="vCard" autocapitalize="characters" autocomplete="off" placeholder="LTY-XXXX-XXXX"><button type="button" class="gl" data-scan="vCard">Escanear</button></div>
+        </div>
         <label>Monto</label>
         <div class="amts" id="amts"></div>
         <div class="row">
-          <div><label for="vComp">Comprador</label><input id="vComp" required placeholder="Nombre y apellido"></div>
+          <div><label for="vComp">Comprador <small id="compOpt" class="hide">(opcional)</small></label><input id="vComp" required placeholder="Nombre y apellido"></div>
           <div><label for="vTel">Teléfono <small>(opcional)</small></label><input id="vTel" inputmode="tel" placeholder="(281) 000-0000"></div>
         </div>
         <label for="vEmailC">Email del comprador <small>(recibe el bono y la copia)</small></label><input id="vEmailC" type="email" inputmode="email" placeholder="correo@ejemplo.com">
-        <div class="row">
+        <div class="row" id="digBox">
           <div><label for="vPara">Para <small>(quien recibe)</small></label><input id="vPara" placeholder="Nombre"></div>
           <div><label for="vEmailD">Email de quien recibe <small>(opcional)</small></label><input id="vEmailD" type="email" inputmode="email" placeholder="Si se deja vacío, va al comprador"></div>
         </div>
-        <label for="vMsg">Mensaje <small>(opcional)</small></label><textarea id="vMsg" maxlength="240" placeholder="¡Feliz Navidad!"></textarea>
+        <label for="vMsg" id="msgL">Mensaje <small>(opcional)</small></label><textarea id="vMsg" maxlength="240" placeholder="¡Feliz Navidad!"></textarea>
         <label for="vRef"># de cheque en Toast</label><input id="vRef" placeholder="Ej. 1043">
         <label class="check"><input type="checkbox" id="vPaid"> El cliente ya pagó en Toast el monto completo.</label>
         <button class="gl big" id="bVender" type="submit">Registrar y enviar</button>
@@ -136,7 +157,7 @@ td.n{text-align:right;white-space:nowrap}
     <div id="tCobrar" class="hide">
       <div class="panel">
         <label for="cCode">Código de la gift card o del bono</label>
-        <div class="find"><input id="cCode" autocapitalize="characters" autocomplete="off" placeholder="LTY-XXXX-XXXX"><button class="gl" id="bBuscar">Buscar</button></div>
+        <div class="find f3"><input id="cCode" autocapitalize="characters" autocomplete="off" placeholder="LTY-XXXX-XXXX"><button class="gl" data-scan="cCode">Escanear</button><button class="gl" id="bBuscar">Buscar</button></div>
         <p class="msg" id="mBuscar"></p>
         <div id="cInfo" class="hide"></div>
         <form id="fCobrar" class="hide" novalidate>
@@ -149,29 +170,53 @@ td.n{text-align:right;white-space:nowrap}
         </form>
       </div>
     </div>
+    <!-- LOTE -->
+    <div id="tLote" class="hide">
+      <div class="panel">
+        <p class="lead" style="color:var(--cream)">Las tarjetas físicas nacen <b>“Sin activar”</b> y valen $0 hasta que se venden. Así, si alguien se lleva una del mostrador, no sirve.</p>
+        <div class="row" style="align-items:end">
+          <div><label for="lCant">¿Cuántas tarjetas nuevas?</label><input id="lCant" inputmode="numeric" value="10"></div>
+          <button class="gl big" id="bGen" style="margin-top:0">Generar números</button>
+        </div>
+        <button class="gl big" id="bPrintLote">Imprimir reversos (número + QR)</button>
+        <p class="msg" id="mLote"></p>
+        <p class="lead" id="lInfo" style="margin-top:6px"></p>
+      </div>
+    </div>
   </section>
 </div>
 
+<div id="scan" class="hide"><div class="sbox"><video id="sv" playsinline muted></video><div class="sframe"></div><p>Apunta al QR de la tarjeta</p><button class="gl" id="sClose">Cerrar</button></div></div>
 <div id="print"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script>
-{
+addEventListener('DOMContentLoaded',()=>{
 /* ===== CONFIGURACIÓN =====
    API_URL: link /exec del Apps Script "Gift Cards Letty's". Vacío = modo demo. */
 const API_URL='';
 const AMOUNTS=[{v:25,b:0},{v:50,b:5},{v:100,b:10}];
 const IMG='../../img/giftcards/card-{v}.webp';
+const PUBLIC='https://lettysmexicancocina.github.io/giftcards/';
 /* ========================= */
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Number(n).toFixed(2);
 const norm=s=>{const x=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return x.length===11?`${x.slice(0,3)}-${x.slice(3,7)}-${x.slice(7)}`:String(s||'').toUpperCase().trim()};
 let S={pin:'',name:''};try{S.pin=sessionStorage.getItem('gcPin')||'';S.name=localStorage.getItem('gcName')||''}catch(e){}
-let monto=50,last=null,current=null;
+let monto=50,last=null,current=null,mode='digital';
 
 /* ---- modo demo: imita el Apps Script en este navegador ---- */
 const DEMO=!API_URL;
-const db={load(){try{return JSON.parse(localStorage.getItem('gcDemo')||'{"c":{},"m":[]}')}catch(e){return{c:{},m:[]}}},save(d){try{localStorage.setItem('gcDemo',JSON.stringify(d))}catch(e){}}};
+function seed(){const c={},m=[];const add=(k,o)=>c[k]={codigo:k,tipo:'Gift card',estado:'Activa',vendidoPor:'Claudia',fecha:'2026-12-06 19:10',...o};
+ add('LTY-DEMO-1001',{monto:100,saldo:25,comprador:'Ana Torres',para:'Mamá',ref:'1043'});
+ m.push({codigo:'LTY-DEMO-1001',fecha:'2026-12-06 19:10',accion:'Venta',monto:100,saldo:100,empleado:'Claudia',ref:'1043'},{codigo:'LTY-DEMO-1001',fecha:'2026-12-08 13:42',accion:'Cobro',monto:75,saldo:25,empleado:'Luis',ref:'1088'});
+ add('LTY-DEMO-5001',{monto:50,saldo:50,comprador:'José Ramírez',para:'Laura',ref:'1051'});m.push({codigo:'LTY-DEMO-5001',fecha:'2026-12-07 20:05',accion:'Venta',monto:50,saldo:50,empleado:'Claudia',ref:'1051'});
+ add('LTY-DEMO-B010',{tipo:'Bono',monto:10,saldo:10,comprador:'Ana Torres',para:'Ana Torres',desde:'2027-01-02',hasta:'2027-03-31',origen:'LTY-DEMO-1001'});
+ for(let i=1;i<=6;i++)add('LTY-DEMO-000'+i,{monto:0,saldo:0,estado:'Sin activar',vendidoPor:'',fecha:'',comprador:'',para:''});
+ return{v:2,c,m}}
+const db={load(){try{const d=JSON.parse(localStorage.getItem('gcDemo')||'null');if(d&&d.v===2)return d}catch(e){}const d=seed();this.save(d);return d},save(d){try{localStorage.setItem('gcDemo',JSON.stringify(d))}catch(e){}}};
 function demoCode(d){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c;do{let s='';const r=crypto.getRandomValues(new Uint8Array(8));for(const b of r)s+=A[b%A.length];c=`LTY-${s.slice(0,4)}-${s.slice(4)}`}while(d.c[c]);return c}
 async function demo(req){
  await new Promise(r=>setTimeout(r,350));const d=db.load();const now=new Date().toLocaleString();
@@ -183,12 +228,19 @@ async function demo(req){
   if(b){const cb=demoCode(d);d.c[cb]={codigo:cb,tipo:'Bono',monto:b,saldo:b,estado:'Activa',comprador:req.comprador,para:req.comprador,vendidoPor:req.empleado,fecha:now,desde:'2027-01-02',hasta:'2027-03-31',origen:c};bono={codigo:cb,monto:b,desde:'2027-01-02',hasta:'2027-03-31'}}
   db.save(d);const to=req.emailDestinatario||req.emailComprador;
   return{ok:true,codigo:c,monto:req.monto,para:req.para||req.comprador,de:req.comprador,mensaje:req.mensaje,bono,envio:[{codigo:c,enviado:!!to,a:to,motivo:to?'':'sin email'}].concat(bono?[{codigo:bono.codigo,enviado:!!req.emailComprador,a:req.emailComprador,motivo:req.emailComprador?'':'sin email'}]:[])}}
+ if(req.accion==='generarLote'){const n=Math.min(Math.max(+req.cantidad||0,1),200),out=[];for(let i=0;i<n;i++){const c=demoCode(d);d.c[c]={codigo:c,tipo:'Gift card',monto:0,saldo:0,estado:'Sin activar'};out.push(c)}db.save(d);return{ok:true,codigos:out}}
+ if(req.accion==='listarLote')return{ok:true,codigos:Object.values(d.c).filter(x=>x.estado==='Sin activar').map(x=>x.codigo)};
  const t=d.c[norm(req.codigo)];
+ if(req.accion==='activar'){if(!t)return{ok:false,error:'Ese número no existe. No es una tarjeta de Letty’s.'};if(t.estado!=='Sin activar')return{ok:false,error:'Esta tarjeta ya fue activada ('+t.estado+').'};
+  Object.assign(t,{monto:req.monto,saldo:req.monto,estado:'Activa',comprador:req.comprador||'Cliente en tienda',para:req.comprador||'Cliente en tienda',vendidoPor:req.empleado,ref:req.ref,fecha:now});
+  d.m.push({codigo:t.codigo,fecha:now,accion:'Activación',monto:req.monto,saldo:req.monto,empleado:req.empleado,ref:req.ref});
+  const b=AMOUNTS.find(a=>a.v===req.monto).b;let bono=null;if(b){const cb=demoCode(d);d.c[cb]={codigo:cb,tipo:'Bono',monto:b,saldo:b,estado:'Activa',comprador:t.comprador,para:t.comprador,vendidoPor:req.empleado,fecha:now,desde:'2027-01-02',hasta:'2027-03-31',origen:t.codigo};bono={codigo:cb,monto:b}}
+  db.save(d);return{ok:true,codigo:t.codigo,monto:req.monto,para:t.para,de:t.comprador,bono,envio:[],fisica:true}}
  if(req.accion==='saldo')return t?{ok:true,tipo:t.tipo,saldo:t.saldo,monto:t.monto,estado:t.estado,desde:t.desde,hasta:t.hasta}:{ok:false,error:'No encontramos ese código.'};
  if(!t)return{ok:false,error:'Código no existe'};
- if(req.accion==='buscar'){const today=new Date().toISOString().slice(0,10);let nv='';if(t.desde&&today<t.desde)nv='Este bono se puede usar a partir del 2/01/2027';
+ if(req.accion==='buscar'){const today=new Date().toISOString().slice(0,10);let nv='';if(t.estado==='Sin activar')nv='Tarjeta física sin activar: vale $0. Para venderla, ve a Vender › Tarjeta física.';else if(t.desde&&today<t.desde)nv='Este bono se puede usar a partir del 2/01/2027';
   return{ok:true,tarjeta:{...t,noVigente:nv},movimientos:d.m.filter(m=>m.codigo===t.codigo).reverse()}}
- if(req.accion==='cobrar'){const m=Math.round(+req.monto*100)/100;if(!(m>0))return{ok:false,error:'Monto inválido'};if(t.estado!=='Activa')return{ok:false,error:'Esta tarjeta está '+t.estado.toLowerCase()};
+ if(req.accion==='cobrar'){const m=Math.round(+req.monto*100)/100;if(!(m>0))return{ok:false,error:'Monto inválido'};if(t.estado==='Sin activar')return{ok:false,error:'Esta tarjeta no ha sido activada: no tiene saldo. No la aceptes.'};if(t.estado!=='Activa')return{ok:false,error:'Esta tarjeta está '+t.estado.toLowerCase()};
   if(m>t.saldo)return{ok:false,error:'Saldo insuficiente. Saldo disponible: '+money(t.saldo)};t.saldo=Math.round((t.saldo-m)*100)/100;if(!t.saldo)t.estado='Agotada';
   d.m.push({codigo:t.codigo,fecha:now,accion:'Cobro',monto:m,saldo:t.saldo,empleado:req.empleado,ref:req.ref});db.save(d);return{ok:true,codigo:t.codigo,cobrado:m,saldo:t.saldo,tipo:t.tipo}}
  if(req.accion==='reenviar')return{ok:true,envio:[{codigo:t.codigo,enviado:false,motivo:'modo demo'}]};
@@ -215,31 +267,41 @@ document.addEventListener('click',e=>{if(e.target.id==='bOut'){S.pin='';try{sess
 
 /* ---- tabs ---- */
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
- $('tVender').classList.toggle('hide',b.dataset.tab!=='vender');$('tCobrar').classList.toggle('hide',b.dataset.tab!=='cobrar')});
+ $('tVender').classList.toggle('hide',b.dataset.tab!=='vender');$('tCobrar').classList.toggle('hide',b.dataset.tab!=='cobrar');$('tLote').classList.toggle('hide',b.dataset.tab!=='lote')});
+const tab=n=>document.querySelector(`[data-tab="${n}"]`).click();
 
 /* ---- vender ---- */
 function amts(){$('amts').innerHTML=AMOUNTS.map(a=>`<button type="button" class="gl${a.v===monto?' on':''}" data-m="${a.v}">$${a.v}<small>${a.b?'+ $'+a.b+' bono':'sin bono'}</small></button>`).join('')}
 $('amts').onclick=e=>{const b=e.target.closest('[data-m]');if(b){monto=+b.dataset.m;amts()}};amts();
+function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));const f=m==='fisica';
+ $('fisBox').classList.toggle('hide',!f);$('digBox').classList.toggle('hide',f);$('msgL').classList.toggle('hide',f);$('vMsg').classList.toggle('hide',f);$('compOpt').classList.toggle('hide',!f);
+ $('bVender').textContent=f?'Activar tarjeta':'Registrar y enviar'}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('vCard').addEventListener('blur',()=>{$('vCard').value=norm($('vCard').value)});
 const okEmail=s=>!s||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 $('fVender').onsubmit=async e=>{e.preventDefault();const m=$('mVender');m.className='msg bad';
  const f={comprador:$('vComp').value.trim(),telefono:$('vTel').value.trim(),emailComprador:$('vEmailC').value.trim(),para:$('vPara').value.trim(),emailDestinatario:$('vEmailD').value.trim(),mensaje:$('vMsg').value.trim(),ref:$('vRef').value.trim()};
- if(!f.comprador)return m.textContent='Falta el nombre del comprador.';
+ const fis=mode==='fisica';const card=norm($('vCard').value);
+ if(fis&&!card)return m.textContent='Escanea o escribe el número de la tarjeta física.';
+ if(!fis&&!f.comprador)return m.textContent='Falta el nombre del comprador.';
  if(!okEmail(f.emailComprador)||!okEmail(f.emailDestinatario))return m.textContent='Revisa el email: parece incompleto.';
  if(!f.ref)return m.textContent='Escribe el # de cheque de Toast donde se cobró.';
  if(!$('vPaid').checked)return m.textContent='Primero cobra en Toast y marca la casilla de pago.';
- if(!confirm(`¿Registrar gift card de $${monto} para ${f.para||f.comprador}?`))return;
+ if(!confirm(fis?`¿Activar la tarjeta ${card} con $${monto}?`:`¿Registrar gift card de $${monto} para ${f.para||f.comprador}?`))return;
  $('bVender').disabled=true;m.className='msg';m.textContent='Registrando…';
- const r=await api({accion:'vender',monto,...f});$('bVender').disabled=false;
+ const r=await api(fis?{accion:'activar',codigo:card,monto,...f}:{accion:'vender',monto,...f});$('bVender').disabled=false;
  if(!r.ok){m.className='msg bad';m.textContent=r.error;if(r.pin){S.pin='';show()}return}
  m.textContent='';last=r;$('fVender').classList.add('hide');
  const env=(r.envio||[]).map(x=>`<li>${x.enviado?'✓ Email enviado a '+esc(x.a):'✗ '+esc(x.codigo)+': no se envió ('+esc(x.motivo)+')'}</li>`).join('');
- $('rVender').innerHTML=`<p class="tag">Gift card registrada · $${r.monto}</p><p class="code">${esc(r.codigo)}</p><p class="lead">Para ${esc(r.para)} · de ${esc(r.de)}</p>
+ $('rVender').innerHTML=`<p class="tag">${r.fisica?'Tarjeta física activada':'Gift card registrada'} · $${r.monto}</p><p class="code">${esc(r.codigo)}</p><p class="lead">Para ${esc(r.para)} · de ${esc(r.de)}</p>
   ${r.bono?`<div class="bono"><p class="tag">Bono para el comprador · $${r.bono.monto}</p><p class="code" style="font-size:26px">${esc(r.bono.codigo)}</p><p class="lead">Se usa del 2 ene al 31 mar 2027</p></div>`:''}
-  <ul>${env}</ul><div class="btns"><button class="gl" id="bPrint">Imprimir tarjeta</button><button class="gl" id="bNew">Nueva venta</button></div>`;
+  <ul>${env}${r.fisica&&r.bono?'<li>Entrega el bono impreso al comprador.</li>':''}</ul><div class="btns"><button class="gl" id="bPrint">${r.fisica?'Imprimir bono':'Imprimir tarjeta'}</button><button class="gl" id="bNew">Nueva venta</button></div>`;
  $('rVender').classList.remove('hide')};
 document.addEventListener('click',e=>{
- if(e.target.id==='bNew'){$('fVender').reset();monto=50;amts();$('rVender').classList.add('hide');$('fVender').classList.remove('hide');$('vComp').focus()}
- if(e.target.id==='bPrint'&&last){const r=last;$('print').innerHTML=`<div class="pc"><img src="${IMG.replace('{v}',r.monto)}" alt=""><h2>¡${esc(r.para)}, esto es para ti!</h2><p>De parte de ${esc(r.de)}</p>${r.mensaje?`<p style="font-style:italic;margin-top:8px">“${esc(r.mensaje)}”</p>`:''}
+ if(e.target.id==='goAct'){const c=current.codigo;tab('vender');setMode('fisica');$('vCard').value=c;$('vComp').focus();return}
+ if(e.target.id==='bNew'){$('fVender').reset();$('vCard').value='';monto=50;amts();$('rVender').classList.add('hide');$('fVender').classList.remove('hide');$('vComp').focus()}
+ if(e.target.id==='bPrint'&&last){const r=last;if(r.fisica){if(!r.bono)return;$('print').innerHTML=`<div class="pc"><div class="pb" style="border:0"><p style="letter-spacing:2px;font-size:11px">BONO PARA EL COMPRADOR · LETTY’S</p><p class="pcode" style="font-size:24px">${esc(r.bono.codigo)}</p><p>$${r.bono.monto} · válido del 2 ene al 31 mar 2027</p><p class="note">Sin valor en efectivo. No acumulable. No aplica a propinas ni impuestos.</p></div></div>`;return window.print()}
+  $('print').innerHTML=`<div class="pc"><img src="${IMG.replace('{v}',r.monto)}" alt=""><h2>¡${esc(r.para)}, esto es para ti!</h2><p>De parte de ${esc(r.de)}</p>${r.mensaje?`<p style="font-style:italic;margin-top:8px">“${esc(r.mensaje)}”</p>`:''}
   <p class="pcode">${esc(r.codigo)}</p><p>Saldo: <b>$${r.monto}.00</b></p><p class="note">Muestra este código al pagar en Letty’s. No vence y no tiene cargos.<br>Consulta tu saldo: lettysmexicancocina.github.io/giftcards</p>
   ${r.bono?`<div class="pb"><p style="letter-spacing:2px;font-size:11px">BONO PARA EL COMPRADOR · ${esc(r.de)}</p><p class="pcode" style="font-size:22px">${esc(r.bono.codigo)}</p><p>$${r.bono.monto} · válido del 2 ene al 31 mar 2027</p><p class="note">Sin valor en efectivo. No acumulable. No aplica a propinas ni impuestos.</p></div>`:''}</div>`;
   const img=$('print').querySelector('img');const go=()=>window.print();img.complete?go():(img.onload=go,img.onerror=go)}
@@ -251,7 +313,8 @@ $('cCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bBuscar').click(
 $('bBuscar').onclick=async()=>{const c=norm($('cCode').value);$('cCode').value=c;const m=$('mBuscar');m.className='msg';
  $('cInfo').classList.add('hide');$('fCobrar').classList.add('hide');if(!c)return;m.textContent='Buscando…';
  const r=await api({accion:'buscar',codigo:c});if(!r.ok){m.className='msg bad';m.textContent=r.error==='Código no existe'?'✗ Ese código no existe. No aceptes la tarjeta.':r.error;if(r.pin){S.pin='';show()}return}
- m.textContent='';current=r.tarjeta;render(r)};
+ m.textContent='';current=r.tarjeta;render(r);
+ if(r.tarjeta.estado==='Sin activar'){m.className='msg';m.innerHTML='Esta tarjeta física no se ha vendido. <button class="gl" id="goAct" style="padding:6px 12px;font-size:12px">Activarla ahora</button>'}};
 function render(r){const t=r.tarjeta;const act=t.estado==='Activa'&&!t.noVigente;
  $('cInfo').innerHTML=`<div class="card"><div><p class="k">${esc(t.tipo)} · ${esc(t.codigo)}</p><p class="t">${esc(t.para||t.comprador)}</p><p class="k">Vendida ${esc(t.fecha)} por ${esc(t.vendidoPor||'—')}</p>
   <span class="pill ${act?'a':'x'}">${act?'✓ Válida':esc(t.estado)}</span></div><div><p class="k" style="text-align:right">Saldo</p><p class="saldo">${money(t.saldo)}</p></div></div>
@@ -268,8 +331,34 @@ $('fCobrar').onsubmit=async e=>{e.preventDefault();const m=$('mCobrar');m.classN
  const b=await api({accion:'buscar',codigo:current.codigo});if(b.ok){current=b.tarjeta;render(b)}$('cRef').value='';
  const mm=$('mBuscar');mm.className='msg ok';mm.textContent=`✓ Descontado ${money(r.cobrado)}. Saldo nuevo: ${money(r.saldo)}. En Toast, registra el pago como “Gift Card Letty’s”.`};
 
+/* ---- tarjetas físicas: lote ---- */
+let loteNuevo=[];
+$('bGen').onclick=async()=>{const n=Math.min(Math.max(parseInt($('lCant').value)||0,1),200);if(!confirm(`¿Crear ${n} números nuevos de tarjeta física?`))return;
+ $('bGen').disabled=true;const r=await api({accion:'generarLote',cantidad:n});$('bGen').disabled=false;const m=$('mLote');
+ if(!r.ok){m.className='msg bad';m.textContent=r.error;return}loteNuevo=r.codigos;m.className='msg ok';m.textContent=`✓ ${r.codigos.length} tarjetas creadas como “Sin activar”. Ya puedes imprimir los reversos.`;lista()};
+async function lista(){const r=await api({accion:'listarLote'});if(r.ok)$('lInfo').textContent=`Tarjetas sin activar en el sistema: ${r.codigos.length}.`;return r}
+$('bPrintLote').onclick=async()=>{const r=await lista();const m=$('mLote');if(!r.ok||!r.codigos.length){m.className='msg bad';m.textContent='No hay tarjetas sin activar. Genera números primero.';return}
+ if(typeof qrcode!=='function'){m.className='msg bad';m.textContent='No cargó el generador de QR. Revisa el internet.';return}
+ const svg=c=>{const q=qrcode(0,'M');q.addData(PUBLIC+'?codigo='+c);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})};
+ $('print').innerHTML=`<div class="sheet">${r.codigos.map(c=>`<div class="back"><div><p class="bh">GIFT CARD · LETTY’S</p><p class="bn">${esc(c)}</p><p class="bt">Muestra esta tarjeta al pagar. Consulta tu saldo escaneando el QR.<br>Válida solo después de activada en caja. No vence, sin cargos.<br>1005 1st St E, Humble, TX</p></div>${svg(c)}</div>`).join('')}</div>`;window.print()};
+document.querySelector('[data-tab="lote"]').addEventListener('click',lista);
+
+/* ---- escáner con la cámara ---- */
+let stream=null,target=null,raf=0;const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function fromQR(t){const m=String(t).toUpperCase().match(/LTY-?[A-Z0-9]{4}-?[A-Z0-9]{4}/);return m?norm(m[0]):''}
+async function openScan(id){target=id;if(!navigator.mediaDevices?.getUserMedia||typeof jsQR!=='function'){alert('Este equipo no permite usar la cámara aquí. Escribe el número a mano.');return}
+ $('scan').classList.remove('hide');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('sv');v.srcObject=stream;await v.play();loop()}catch(e){closeScan();alert('No se pudo abrir la cámara. Revisa el permiso de cámara del navegador.')}}
+function loop(){const v=$('sv');if(v.readyState>=2){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const q=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});
+ if(q){const c=fromQR(q.data);if(c){$(target).value=c;closeScan();navigator.vibrate?.(60);if(target==='cCode')$('bBuscar').click();return}}}raf=requestAnimationFrame(loop)}
+function closeScan(){cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;$('scan').classList.add('hide')}
+document.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>openScan(b.dataset.scan));$('sClose').onclick=closeScan;
+
+/* ---- abrir con ?codigo= (desde el QR) ---- */
+const qc=new URLSearchParams(location.search).get('codigo');
+async function fromLink(){if(!qc||!S.pin)return;tab('cobrar');$('cCode').value=norm(qc);$('bBuscar').click()}
+const _show=show;show=function(){_show();fromLink()};
 show();
-}
+});
 </script>
 </body>
 </html>

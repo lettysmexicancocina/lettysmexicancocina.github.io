@@ -136,6 +136,7 @@ footer a{color:var(--cream)}
 .sal input:focus{border-color:var(--gold)}
 .sal button{padding:0 22px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .sal .out{margin-top:16px;min-height:24px;font-size:15px;color:var(--mute)}
+.sal .staff{display:inline-block;margin-top:14px;font-size:12px;color:var(--gold)}
 .sal .out b{display:block;font-family:Cormorant,Georgia,serif;font-weight:400;font-size:52px;color:var(--cream);line-height:1}
 </style>
 <section class="band" id="saldo" style="padding-top:0">
@@ -215,11 +216,14 @@ document.addEventListener('click',e=>{
 });
 $('fSaldo').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],o=$('sOut');
  const raw=$('sCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const c=raw.length===11?`${raw.slice(0,3)}-${raw.slice(3,7)}-${raw.slice(7)}`:raw;$('sCode').value=c;if(!c)return;
- if(!API_URL){o.textContent=t.sSoon;return}
+ const staff=`<a class="staff" href="caja/?codigo=${encodeURIComponent(c)}">${L==='es'?'Equipo de Letty’s: cobrar esta tarjeta →':'Letty’s team: charge this card →'}</a>`;
+ if(!API_URL){const D={'LTY-DEMO-1001':{ok:true,tipo:'Gift card',saldo:25,estado:'Activa'},'LTY-DEMO-5001':{ok:true,tipo:'Gift card',saldo:50,estado:'Activa'},'LTY-DEMO-B010':{ok:true,tipo:'Bono',saldo:10,estado:'Activa',desde:'2027-01-02',hasta:'2027-03-31'}};
+  const r=D[c]||(/^LTY-DEMO-000\d$/.test(c)?{ok:true,tipo:'Gift card',saldo:0,estado:'Sin activar'}:null);
+  o.innerHTML=r?t.sRes(r)+'<br><small>(demo)</small>'+staff:esc(t.sSoon);return}
  o.textContent=t.sWait;
  try{const r=await (await fetch(API_URL,{method:'POST',body:JSON.stringify({accion:'saldo',codigo:c}),headers:{'Content-Type':'text/plain;charset=utf-8'}})).json();
-  if(r.ok)o.innerHTML=t.sRes(r);else o.textContent=r.error}catch(x){o.textContent='—'}});
-(()=>{const q=new URLSearchParams(location.search).get('codigo');if(q){$('sCode').value=q;location.hash='saldo'}})();
+  if(r.ok)o.innerHTML=t.sRes(r)+staff;else o.textContent=r.error}catch(x){o.textContent='—'}});
+(()=>{const q=new URLSearchParams(location.search).get('codigo');if(q){$('sCode').value=q;setTimeout(()=>{$('saldo').scrollIntoView();$('fSaldo').requestSubmit()},300)}})();
 render();
 }
 </script>
