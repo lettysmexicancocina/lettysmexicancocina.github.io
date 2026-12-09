@@ -80,7 +80,6 @@ h1 em{display:block;font-style:italic;color:var(--gold)}
 .opt:hover .b,.opt.on .b{color:#7A5A1E}
 .opt .pop{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--green);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
 .buy{display:flex;justify-content:center;width:100%;padding:17px 20px;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-.pending{display:none;font-size:12px;text-align:center;margin-top:10px;color:var(--gold)}
 .fine{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px;line-height:1.5}
 .fine a{color:var(--cream)}
 </style>
@@ -90,9 +89,8 @@ h1 em{display:block;font-style:italic;color:var(--gold)}
 </header>
 <div class="ctl">
     <div class="pick" id="pick" role="radiogroup"></div>
-    <a class="gl buy" id="buy" target="_blank" rel="noopener"></a>
-    <p class="pending" id="pending" data-t="pending"></p>
-    <p class="fine"><span data-t="fine"></span> <a id="bal" target="_blank" rel="noopener" data-t="balance"></a></p>
+    <a class="gl buy" id="buy" href="tel:+13466165398"></a>
+    <p class="fine"><span data-t="fine"></span> <a href="#saldo" data-t="balance"></a></p>
 </div>
 
 
@@ -131,43 +129,64 @@ footer a{color:var(--cream)}
     <div class="tiers" id="tiers"></div>
   </div>
 </section>
+<style>
+.sal{max-width:520px;margin:0 auto;padding:28px 22px;text-align:center}
+.sal form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:18px}
+.sal input{font:inherit;font-size:16px;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:999px;padding:13px 18px;outline:none;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.sal input:focus{border-color:var(--gold)}
+.sal button{padding:0 22px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.sal .out{margin-top:16px;min-height:24px;font-size:15px;color:var(--mute)}
+.sal .out b{display:block;font-family:Cormorant,Georgia,serif;font-weight:400;font-size:52px;color:var(--cream);line-height:1}
+</style>
+<section class="band" id="saldo" style="padding-top:0">
+  <div class="panel sal">
+    <p class="eyebrow" data-t="sEyebrow"></p>
+    <h2 style="margin-top:10px"><span data-t="sA"></span> <em data-t="sB"></em></h2>
+    <form id="fSaldo"><input id="sCode" placeholder="LTY-XXXX-XXXX" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="gl" data-t="sBtn"></button></form>
+    <div class="out" id="sOut" aria-live="polite"></div>
+  </div>
+</section>
 <section class="band" style="padding-top:0"><div class="terms" id="terms"></div></section>
 <footer>© 2026 Letty's Authentic Mexican Cocina · Humble, TX · <a href="../" data-t="menu"></a></footer>
 
 <script>
 {
 /* ====== CONFIGURACIÓN DEL SPECIAL (editar aquí) ======
-   TOAST_URL: link "Buy E-Gift Cards" de Toast Web (Finance > Payments > Gift cards > Gift card setup).
-   Mientras esté vacío, el botón muestra el aviso de compra "muy pronto".                     */
-const TOAST_URL='';
+   API_URL: link /exec del Apps Script "Gift Cards Letty's" (el mismo del dashboard de caja).
+   Mientras esté vacío, la consulta de saldo dice que se activa muy pronto.                   */
+const API_URL='';
 const AMOUNTS=[{v:25,bonus:0},{v:50,bonus:5,pop:1},{v:100,bonus:10}];
 const BUY_UNTIL={es:'31 de diciembre de 2026',en:'December 31, 2026'};
 const USE_BONUS={es:'del 2 de enero al 31 de marzo de 2027',en:'January 2 – March 31, 2027'};
 /* ===================================================== */
 const T={
  es:{back:'Volver',eyebrow:'Regalos de temporada',h1a:'Regala',h1b:'Letty’s',
-  lead:'Una gift card digital que llega por email o mensaje de texto en minutos. Una cena, un brunch o unas margaritas en la terraza: el regalo que sí se disfruta.',
-  buy:v=>`Comprar gift card de $${v} →`,pending:'La compra en línea abre muy pronto.',
-  fine:'Pago seguro con Toast.',balance:'Consultar saldo',
+  lead:'Una gift card de Letty’s que te enviamos por email al momento o te imprimimos para envolver. Una cena, un brunch o unas margaritas en la terraza: el regalo que sí se disfruta.',
+  buy:v=>`Pide tu gift card de $${v} en Letty’s`,
+  fine:'Se compra en el restaurante o llamando al (346) 616-5398.',balance:'Consultar saldo',
+  sEyebrow:'¿Ya tienes una?',sA:'Consulta tu',sB:'saldo',sBtn:'Ver saldo',sSoon:'La consulta de saldo se activa muy pronto.',sWait:'Buscando…',
+  sRes:(r)=>`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Saldo de tu bono':'Saldo disponible'}${r.estado!=='Activa'?' · '+r.estado:''}${r.desde?`<br>Válido del ${r.desde} al ${r.hasta}`:''}`,
   most:'Más popular',plus:b=>`+ $${b} para ti`,bonusChip:b=>`+ $${b} bono`,
   howA:'Así de',howB:'fácil',
-  steps:[['Elige','Escoge $25, $50 o $100 y escribe a quién va dirigida.'],['Envía','Toast la manda por correo o texto, al instante o en la fecha que elijas.'],['Disfruta','Úsala en Letty’s: comida, bar, brunch y terraza.']],
+  steps:[['Pídela','En caja o con tu mesero: elige $25, $50 o $100 y dinos para quién es.'],['Recíbela','Te la enviamos por email al momento, o te la imprimimos para regalar.'],['Disfruta','Úsala en Letty’s: comida, bar, brunch y terraza.']],
   bEyebrow:'Solo esta temporada',bA:'Uno para ellos,',bB:'uno para ti',
-  bText:'Por cada gift card de $50 o $100 que compres en línea, te regalamos un bono para que vuelvas a celebrar en enero.',
+  bText:'Por cada gift card de $50 o $100 que compres, te regalamos un bono para que vuelvas a celebrar en enero.',
   tierA:v=>`Compras $${v}`,
-  terms:()=>`<b>Términos.</b> Promoción válida en compras en línea de gift cards de Letty’s hasta el ${BUY_UNTIL.es}. El bono se envía al correo del comprador y es válido ${USE_BONUS.es}; no tiene valor en efectivo, no es acumulable con otras promociones y no aplica a propinas, impuestos ni pedidos de terceros (DoorDash, Uber Eats, Grubhub). Las gift cards pagadas no vencen y no tienen cargos. Válido solo en Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  terms:()=>`<b>Términos.</b> Promoción válida en compras de gift cards en Letty’s hasta el ${BUY_UNTIL.es}. El bono se entrega al comprador por email o impreso y es válido ${USE_BONUS.es}; no tiene valor en efectivo, no es acumulable con otras promociones y no aplica a propinas, impuestos ni pedidos de terceros (DoorDash, Uber Eats, Grubhub). Las gift cards pagadas no vencen y no tienen cargos. Válido solo en Letty’s Authentic Mexican Cocina, Humble, TX.`,
   menu:'Ver el menú'},
  en:{back:'Back',eyebrow:'Holiday gifts',h1a:'Give',h1b:'Letty’s',
-  lead:'A digital gift card delivered by email or text in minutes. A dinner, a brunch or margaritas on the terrace: the gift they’ll actually enjoy.',
-  buy:v=>`Buy a $${v} gift card →`,pending:'Online purchase opens very soon.',
-  fine:'Secure checkout with Toast.',balance:'Check balance',
+  lead:'A Letty’s gift card, emailed right away or printed so you can wrap it. A dinner, a brunch or margaritas on the terrace: the gift they’ll actually enjoy.',
+  buy:v=>`Get your $${v} gift card at Letty’s`,
+  fine:'Buy it at the restaurant or call (346) 616-5398.',balance:'Check balance',
+  sEyebrow:'Already have one?',sA:'Check your',sB:'balance',sBtn:'Check',sSoon:'Balance check is coming very soon.',sWait:'Looking…',
+  sRes:(r)=>`<b>$${Number(r.saldo).toFixed(2)}</b>${r.tipo==='Bono'?'Bonus balance':'Available balance'}${r.estado!=='Activa'?' · '+r.estado:''}${r.desde?`<br>Valid ${r.desde} – ${r.hasta}`:''}`,
   most:'Most popular',plus:b=>`+ $${b} for you`,bonusChip:b=>`+ $${b} bonus`,
   howA:'It’s that',howB:'easy',
-  steps:[['Choose','Pick $25, $50 or $100 and add who it’s for.'],['Send','Toast delivers it by email or text, right away or on the date you choose.'],['Enjoy','Use it at Letty’s: food, bar, brunch and terrace.']],
+  steps:[['Ask for it','At the register or with your server: pick $25, $50 or $100 and tell us who it’s for.'],['Get it','We email it right away, or print it so you can wrap it.'],['Enjoy','Use it at Letty’s: food, bar, brunch and terrace.']],
   bEyebrow:'This season only',bA:'One for them,',bB:'one for you',
-  bText:'For every $50 or $100 gift card you buy online, we’ll send you a bonus so you can come back and celebrate in January.',
+  bText:'For every $50 or $100 gift card you buy, we’ll send you a bonus so you can come back and celebrate in January.',
   tierA:v=>`Buy $${v}`,
-  terms:()=>`<b>Terms.</b> Valid on online Letty’s gift card purchases through ${BUY_UNTIL.en}. Bonus is emailed to the purchaser and valid ${USE_BONUS.en}; no cash value, cannot be combined with other offers, not valid on tips, tax or third-party orders (DoorDash, Uber Eats, Grubhub). Paid gift cards never expire and carry no fees. Valid only at Letty’s Authentic Mexican Cocina, Humble, TX.`,
+  terms:()=>`<b>Terms.</b> Valid on Letty’s gift card purchases through ${BUY_UNTIL.en}. Bonus is given to the purchaser by email or printed and valid ${USE_BONUS.en}; no cash value, cannot be combined with other offers, not valid on tips, tax or third-party orders (DoorDash, Uber Eats, Grubhub). Paid gift cards never expire and carry no fees. Valid only at Letty’s Authentic Mexican Cocina, Humble, TX.`,
   menu:'See the menu'}
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,9 +203,7 @@ function render(){const t=T[L];document.documentElement.lang=L;
   if(!el){el=document.createElement('button');el.dataset.c=x.v;el.innerHTML=`<img src="../img/giftcards/card-${x.v}.webp" alt="">`;fan.appendChild(el)}
   el.dataset.p=order.indexOf(x.v);el.setAttribute('aria-label',`Gift card $${x.v}`)});
  $('cardBonus').textContent=a.bonus?t.bonusChip(a.bonus):'';$('cardBonus').classList.toggle('off',!a.bonus);
- $('buy').textContent=t.buy(a.v);$('buy').href=TOAST_URL||'#';
- $('pending').style.display=TOAST_URL?'none':'block';
- $('bal').href=TOAST_URL||'#';$('bal').style.display=TOAST_URL?'':'none';
+ $('buy').textContent=t.buy(a.v);
  $('steps').innerHTML=t.steps.map((s,i)=>`<div class="panel step"><span class="n">${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
  $('tiers').innerHTML=AMOUNTS.filter(x=>x.bonus).map(x=>`<div class="tier"><div class="a">${esc(t.tierA(x.v))}</div><div class="g">+ <em>$${x.bonus}</em></div></div>`).join('');
  $('terms').innerHTML=t.terms();
@@ -195,8 +212,14 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('lettys-lang',L)}catch(x){}render();return}
  const o=e.target.closest('.opt');if(o){SEL=+o.dataset.v;render();return}
  const c=e.target.closest('[data-c]');if(c){SEL=+c.dataset.c;render();return}
- if(e.target.closest('#buy')&&!TOAST_URL)e.preventDefault();
 });
+$('fSaldo').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],o=$('sOut');
+ const raw=$('sCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const c=raw.length===11?`${raw.slice(0,3)}-${raw.slice(3,7)}-${raw.slice(7)}`:raw;$('sCode').value=c;if(!c)return;
+ if(!API_URL){o.textContent=t.sSoon;return}
+ o.textContent=t.sWait;
+ try{const r=await (await fetch(API_URL,{method:'POST',body:JSON.stringify({accion:'saldo',codigo:c}),headers:{'Content-Type':'text/plain;charset=utf-8'}})).json();
+  if(r.ok)o.innerHTML=t.sRes(r);else o.textContent=r.error}catch(x){o.textContent='—'}});
+(()=>{const q=new URLSearchParams(location.search).get('codigo');if(q){$('sCode').value=q;location.hash='saldo'}})();
 render();
 }
 </script>
