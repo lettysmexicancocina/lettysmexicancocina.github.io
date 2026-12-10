@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotación de meseros · Training · Letty's</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F1E8">
+<link rel="icon" href="../../img/logo-lettys-2.png">
+<style>
+@font-face{font-family:Cormorant;src:url(../../fonts/cormorant-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url(../../fonts/cormorant-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../../fonts/work-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../../fonts/work-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Work Sans';src:url(../../fonts/work-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--cream:#F7F1E8;--paper:#FFFCF7;--navy:#060064;--ink2:#4B4870;--line:#E7DDCF;--accent:#F56A1D;--pink:#C8375A;--green:#2F8F5B}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--cream);color:var(--navy);font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+header img{height:56px}
+.lang{display:flex;gap:2px;font-size:12px;letter-spacing:.16em}
+.lang button{font:inherit;background:none;border:0;padding:8px 10px;color:var(--ink2);cursor:pointer;border-radius:999px;min-height:0}
+.lang button.on{background:var(--navy);color:var(--cream);font-weight:600}
+.back{font-size:13px;color:var(--ink2);text-decoration:none}
+h1{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(42px,8vw,64px);line-height:.95;margin:14px 0 8px}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-family:Cormorant,Georgia,serif;font-weight:400;font-style:italic;font-size:28px;line-height:1.05;margin:0 0 10px}
+.note{font-size:14px;color:var(--ink2)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);padding:18px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip.on{opacity:.3;pointer-events:none}
+.thr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+input,select{min-height:44px;border:1px solid var(--line);padding:0 12px;background:var(--cream);color:var(--navy);border-radius:10px;width:100%}
+.thr input{width:80px}
+.servers{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.sv{border:2px solid var(--line);padding:14px;background:var(--paper);position:relative;border-radius:14px}
+.sv b{font-size:20px;font-weight:600}
+.sv.next{border-color:var(--accent);box-shadow:0 0 0 4px rgba(245,106,29,.18)}
+.sv.big{border-color:var(--pink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin:6px 6px 0 0;color:#fff}
+.t-next{background:var(--accent)}.t-last{background:var(--ink2)}.t-big{background:var(--pink)}
+.tbl{font-size:14px;color:var(--ink2);margin-top:6px}
+.sv .out{position:absolute;top:10px;right:10px;min-height:32px;font-size:13px;padding:0 10px}
+.empty{padding:20px;text-align:center;color:var(--ink2);border:2px dashed var(--line);border-radius:14px}
+.seat{display:grid;grid-template-columns:1fr 100px 1fr 1fr auto;gap:10px;align-items:end}
+.seat label{font-size:13px;color:var(--ink2);display:block}
+.pick{margin-top:14px;padding:14px;background:rgba(245,106,29,.08);border:1px solid rgba(245,106,29,.35);display:none;border-radius:12px}
+.pick.show{display:block}
+.why{font-size:14px;margin:6px 0 10px}
+.warn{color:var(--pink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n{white-space:nowrap}
+tr.done td{opacity:.45;text-decoration:line-through}
+td button{min-height:36px;font-size:13px}
+footer{text-align:center;font-size:11px;color:var(--ink2);padding:24px 0 10px;opacity:.7}
+@media(max-width:900px){.seat{grid-template-columns:1fr 1fr}.seat button{grid-column:1/-1}}
+@media(max-width:480px){.seat .tsel{grid-column:1/-1}}
+@media(max-width:600px){thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div><a href="../../"><img src="../../img/logo-lettys-2.png" alt="Letty's"></a></header>
+<a class="back" href="../" data-t="back"></a>
+<h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
+<p class="note" data-t="intro"></p>
+<div class="row" style="margin-top:14px"><button id="newDay" data-t="newDay"></button><button class="pri" id="demo" data-t="demo"></button></div>
+
+<div class="card">
+  <h2 data-t="s1"></h2>
+  <p class="note" data-t="s1d"></p>
+  <div class="chips" id="pool" style="margin-top:12px"></div>
+  <div class="thr"><span data-t="bigA"></span><input id="thr" type="number" min="2" value="6"><span data-t="bigB"></span><span class="note" data-t="bigC"></span></div>
+</div>
+
+<div class="card"><h2 data-t="s2"></h2><div id="servers"></div></div>
+
+<div class="card">
+  <h2 data-t="s3"></h2>
+  <div class="seat">
+    <div><label for="gname" data-t="fName"></label><input id="gname"></div>
+    <div><label for="gparty" data-t="fParty"></label><input id="gparty" type="number" min="1" value="2"></div>
+    <div class="tsel"><label for="gtable" data-t="fTable"></label><select id="gtable"></select></div>
+    <div class="tsel"><label for="gtable2" data-t="fJoin"></label><select id="gtable2"></select></div>
+    <button class="pri" id="seatBtn" data-t="seat"></button>
+  </div>
+  <div class="pick" id="pick"><b data-t="who"></b><div class="why" id="why"></div><div class="chips" id="pickList"></div></div>
+  <div class="row" style="margin-top:14px"><button id="stepBtn" style="display:none" data-t="step"></button><span class="note" id="stepNote"></span></div>
+</div>
+
+<div class="card">
+  <h2 data-t="s4"></h2>
+  <p class="note" data-t="s4d" style="margin-bottom:8px"></p>
+  <table><thead><tr><th>#</th><th data-t="cGuest"></th><th data-t="cTable"></th><th data-t="cParty"></th><th data-t="cServer"></th><th data-t="cNote"></th><th></th></tr></thead><tbody id="log"></tbody></table>
+</div>
+<p class="note" style="margin-top:14px" data-t="assume"></p>
+<footer>Documentado por THREESIXTY</footer>
+</div>
+<script>
+{
+const T={
+es:{back:'← Entrenamiento',h1a:'Rotación de',h1b:'meseros',intro:'Práctica de la pestaña Servers del sistema de reservas. Nada de lo que hagas aquí cambia el sistema real. Nombres y mesas de ejemplo.',
+ newDay:'Nuevo día (lista vacía)',demo:'Cargar ejemplo del domingo',s1:'Paso 1 · ¿Quién llegó hoy?',s1d:'Toca el nombre de cada mesero en el orden en que llega. Ese orden es la rotación. Cada día la lista empieza vacía.',
+ bigA:'Una mesa es grande desde',bigB:'personas',bigC:'(en el sistema hoy: 6)',s2:'Paso 2 · En turno ahora',s3:'Paso 3 · Llega una mesa: Sentar',
+ fName:'Nombre',fParty:'Personas',fTable:'Mesa',fJoin:'Unir con (opcional)',seat:'Sentar',who:'¿Quién atiende esta mesa?',step:'▶ Siguiente mesa del ejemplo',
+ s4:'Mesas del día',s4d:'Cuando la mesa se va, toca Completar. Si no, la mesa sigue ocupada y ese mesero sigue bloqueado.',
+ cGuest:'Cliente',cTable:'Mesa',cParty:'Personas',cServer:'Mesero',cNote:'Nota',
+ assume:'Como en el manual: la rotación sigue desde quien recibió la última mesa, y solo se salta a quien tiene una mesa grande abierta.',
+ empty:'Nadie en turno todavía. Toca los nombres en el Paso 1.',out:'Salió',in:'Entró',none:'Sin mesas',next:'SIGUE',last:'ÚLTIMO',big:'MESA GRANDE',
+ pers:'pers.',seats:n=>n+(n>1?' asientos':' asiento'),busy:s=>'ocupada ('+s+')',choose:'Elegir mesa…',nojoin:'— No unir —',
+ noShift:'Primero marca quién está en turno (Paso 1).',noTable:'Elige la mesa primero.',
+ over:(p,l,c)=>`Son ${p} y la mesa ${l} tiene ${c} asientos. Une otra mesa en "Unir con", o siéntalos de todos modos con sillas extra.`,
+ joined:(l,c)=>`Mesas ${l} unidas: ${c} asientos.`,skip:(n,id,p)=>`Se salta a ${n}: atiende la mesa ${id} de ${p} personas.`,turn:n=>`Le toca a ${n}.`,
+ allBig:'Todos tienen mesa grande; sigue el orden normal.',other:'Puedes elegir a otro.',noServer:'Sentar sin mesero',byHost:'Elegido por la host',joinedTag:'unidas',
+ of:'de',complete:'Completar',noTables:'Todavía no hay mesas.',demoNote:n=>`Domingo · 4 meseros · ${n} mesas`,stepNote:(i,n,s)=>`Mesa ${i} de ${n}: le tocó a ${s}.`,
+ endDemo:'Fin del ejemplo. Prueba cambiar "mesa grande desde" a 15 y cargarlo otra vez.',group:'Grupo',guest:'Sin nombre',ph:'Familia Pérez',interior:'Interior',terraza:'Terraza'},
+en:{back:'← Training',h1a:'Server',h1b:'rotation',intro:'Practice for the Servers tab of the reservation system. Nothing you do here changes the real system. Sample names and tables.',
+ newDay:'New day (empty list)',demo:'Load the Sunday example',s1:'Step 1 · Who came in today?',s1d:'Tap each server’s name in the order they arrive. That order is the rotation. The list starts empty every day.',
+ bigA:'A table is big from',bigB:'guests',bigC:'(in the system today: 6)',s2:'Step 2 · On shift now',s3:'Step 3 · A party arrives: Seat',
+ fName:'Name',fParty:'Guests',fTable:'Table',fJoin:'Join with (optional)',seat:'Seat',who:'Who serves this table?',step:'▶ Next table in the example',
+ s4:'Tables today',s4d:'When the party leaves, tap Complete. Otherwise the table stays occupied and that server stays blocked.',
+ cGuest:'Guest',cTable:'Table',cParty:'Guests',cServer:'Server',cNote:'Note',
+ assume:'As in the manual: the rotation continues from whoever got the last table, and only skips a server with an open large party.',
+ empty:'Nobody on shift yet. Tap the names in Step 1.',out:'Left',in:'In at',none:'No tables',next:'NEXT',last:'LAST',big:'LARGE PARTY',
+ pers:'guests',seats:n=>n+(n>1?' seats':' seat'),busy:s=>'taken ('+s+')',choose:'Choose a table…',nojoin:'— Don’t join —',
+ noShift:'First mark who is on shift (Step 1).',noTable:'Choose the table first.',
+ over:(p,l,c)=>`They are ${p} and table ${l} seats ${c}. Join another table in "Join with", or seat them anyway with extra chairs.`,
+ joined:(l,c)=>`Tables ${l} joined: ${c} seats.`,skip:(n,id,p)=>`Skipping ${n}: serving table ${id} with ${p} guests.`,turn:n=>`It’s ${n}’s turn.`,
+ allBig:'Everyone has a large party; normal order.',other:'You can choose someone else.',noServer:'Seat without server',byHost:'Chosen by host',joinedTag:'joined',
+ of:'of',complete:'Complete',noTables:'No tables yet.',demoNote:n=>`Sunday · 4 servers · ${n} tables`,stepNote:(i,n,s)=>`Table ${i} of ${n}: went to ${s}.`,
+ endDemo:'End of the example. Try changing "big from" to 15 and loading it again.',group:'Party',guest:'No name',ph:'Pérez family',interior:'Interior',terraza:'Patio'}};
+const ALL=['Alberto','Susy','Rene','Mario','Noemi','Raul','Claudia','Mingo','Letty'];
+const TB=[['interior',[['22',2],['23',2],['11',6],['21',6],['32',8],['42',8],['33',4],['43',4],['31',4],['41',4],['53',4],['52',3],['51',4],['B1',1],['B2',1],['B3',1],['B4',1],['B5',1],['B6',1],['B7',1],['B8',1],['B9',1]]],
+ ['terraza',[['201',4],['202',4],['203',4],['204',4],['205',4],['206',4],['207',4],['208',4],['209',4],['210',4],['400',8],['401',2],['402',2]]]];
+const CAP={};TB.forEach(([z,l])=>l.forEach(([t,c])=>CAP[t]={z,c}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=(()=>{try{return localStorage.getItem('lettys-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'es'}})();
+const t=()=>T[L];
+let S={shift:[],tables:[],last:null,thr:6},pending=null,step=0;
+const EX=[4,2,5,2,20,10,2,3,4,18,6,2];
+const now=()=>new Date().toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+const busy=x=>S.tables.find(r=>r.table.includes(x)&&!r.done);
+const capOf=a=>a.reduce((s,x)=>s+CAP[x].c,0);
+const bigOf=n=>S.tables.find(r=>r.server===n&&!r.done&&r.party>=S.thr);
+const openOf=n=>S.tables.filter(r=>r.server===n&&!r.done);
+function next(){
+  const act=S.shift.filter(s=>!s.out).map(s=>s.name);if(!act.length)return {pick:null,skipped:[]};
+  const i=S.last?act.indexOf(S.last):-1,skipped=[];
+  for(let k=1;k<=act.length;k++){const n=act[(i+k)%act.length],b=bigOf(n);if(b){skipped.push([n,b]);continue}return {pick:n,skipped}}
+  return {pick:act[(i+1)%act.length],skipped,allBig:true};
+}
+const reason=r=>r.skipped.map(([n,b])=>t().skip(n,b.table.join('+')||'—',b.party)).join(' ');
+function fillTables(){for(const [id,first] of [['gtable',t().choose],['gtable2',t().nojoin]]){const sel=$(id),cur=sel.value;
+  sel.innerHTML=`<option value="">${esc(first)}</option>`+TB.map(([z,l])=>`<optgroup label="${esc(t()[z])}">${l.map(([x,c])=>{const b=busy(x);return `<option value="${x}" ${b?'disabled':''}>${x} · ${esc(t().seats(c))}${b?' · '+esc(t().busy(b.server)):''}</option>`}).join('')}</optgroup>`).join('');
+  if(cur&&!busy(cur))sel.value=cur}}
+function autoTable(p){
+  for(const [z,l] of TB){const one=l.filter(([x,c])=>!busy(x)&&!x.startsWith('B')&&c>=p).sort((a,b)=>a[1]-b[1])[0];if(one)return [one[0]]}
+  for(const [z,l] of TB){const free=l.filter(([x])=>!busy(x)&&!x.startsWith('B')).sort((a,b)=>b[1]-a[1]),pick=[];let c=0;
+    for(const [x,n] of free){if(c>=p)break;pick.push(x);c+=n}if(c>=p)return pick}
+  return []}
+function render(){
+  const x=t();document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  $('gname').placeholder=x.ph;
+  S.thr=+$('thr').value||6;
+  $('pool').innerHTML=ALL.map(n=>`<button class="chip ${S.shift.some(s=>s.name===n&&!s.out)?'on':''}" data-in="${esc(n)}">${esc(n)}</button>`).join('');
+  const nx=next().pick,act=S.shift.filter(s=>!s.out);
+  $('servers').innerHTML=act.length?`<div class="servers">${act.map(s=>{const b=bigOf(s.name),o=openOf(s.name);
+    return `<div class="sv ${nx===s.name?'next':''} ${b?'big':''}"><button class="out" data-out="${esc(s.name)}">${esc(x.out)}</button><b>${esc(s.name)}</b><div class="note">${esc(x.in)} ${esc(s.time)}</div>
+    <div>${nx===s.name?`<span class="tag t-next">${x.next}</span>`:''}${S.last===s.name?`<span class="tag t-last">${x.last}</span>`:''}${b?`<span class="tag t-big">${x.big}</span>`:''}</div>
+    <div class="tbl">${o.length?o.map(r=>`${esc(x.cTable)} ${r.table.length?r.table.join('+'):'—'}: ${esc(r.name)} · ${r.party}${r.table.length?'/'+capOf(r.table):''} ${esc(x.pers)}`).join('<br>'):esc(x.none)}</div></div>`}).join('')}</div>`
+    :`<div class="empty">${esc(x.empty)}</div>`;
+  $('log').innerHTML=S.tables.map(r=>`<tr class="${r.done?'done':''}"><td>${r.id}</td><td>${esc(r.name)}</td><td>${r.table.length?r.table.join(' + ')+' · '+esc(x[CAP[r.table[0]].z])+(r.table.length>1?' ('+x.joinedTag+')':''):'—'}</td><td class="n">${r.party}${r.table.length?' '+x.of+' '+capOf(r.table):''}${r.party>=S.thr?' ★':''}</td><td>${esc(r.server)}</td><td>${esc(r.note||'')}</td><td>${r.done?'':`<button data-done="${r.id}">${esc(x.complete)}</button>`}</td></tr>`).join('')||`<tr><td colspan="7" class="note">${esc(x.noTables)}</td></tr>`;
+  fillTables();
+}
+function seat(name,party,server,note,table){S.tables.push({id:S.tables.length+1,name,party,server,note,table,done:false});S.last=server;$('pick').classList.remove('show');render()}
+function showWhy(html){$('why').innerHTML=html;$('pick').classList.add('show')}
+$('seatBtn').onclick=()=>{
+  const x=t(),party=+$('gparty').value||1,name=$('gname').value.trim()||x.guest,r=next();
+  if(!r.pick){$('pickList').innerHTML='';return showWhy(esc(x.noShift))}
+  const t1=$('gtable').value,t2=$('gtable2').value;
+  if(!t1){$('pickList').innerHTML='';return showWhy(`<span class="warn">${esc(x.noTable)}</span>`)}
+  const table=t2&&t2!==t1?[t1,t2]:[t1],cap=capOf(table),lbl=table.join('+');
+  pending={name,party,r,table};
+  const pre=party>cap?`<span class="warn">${esc(x.over(party,lbl,cap))}</span> `:(table.length>1?esc(x.joined(lbl,cap))+' ':'');
+  showWhy(pre+esc((r.allBig?x.allBig+' ':'')+(reason(r)||x.turn(r.pick))+' '+x.other));
+  const act=S.shift.filter(s=>!s.out).map(s=>s.name);
+  $('pickList').innerHTML=[r.pick,...act.filter(n=>n!==r.pick)].map((n,i)=>`<button class="chip ${i===0?'pri':''}" data-pick="${esc(n)}">${esc(n)}${i===0?' · '+x.next:''}</button>`).join('')+`<button class="chip" data-pick="">${esc(x.noServer)}</button>`;
+};
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-l],[data-in],[data-out],[data-done],[data-pick]');if(!d)return;
+  if(d.dataset.l){L=d.dataset.l;try{localStorage.setItem('lettys-lang',L)}catch(z){}render()}
+  else if(d.dataset.in!==undefined){const n=d.dataset.in,ex=S.shift.find(s=>s.name===n);if(ex){ex.out=false;ex.time=now()}else S.shift.push({name:n,time:now()});render()}
+  else if(d.dataset.out!==undefined){S.shift.find(s=>s.name===d.dataset.out).out=true;render()}
+  else if(d.dataset.done!==undefined){S.tables[+d.dataset.done-1].done=true;render()}
+  else if(d.dataset.pick!==undefined&&pending){const n=d.dataset.pick||'—';seat(pending.name,pending.party,n,n===pending.r.pick?reason(pending.r):t().byHost,pending.table);pending=null;$('gname').value='';$('gtable').value='';$('gtable2').value='';render()}
+});
+$('thr').oninput=render;
+$('newDay').onclick=()=>{S={shift:[],tables:[],last:null,thr:S.thr};$('stepBtn').style.display='none';$('stepNote').textContent='';render()};
+$('demo').onclick=()=>{S={shift:['Susy','Raul','Alberto','Noemi'].map(n=>({name:n,time:'11:00'})),tables:[],last:null,thr:S.thr};step=0;
+  $('stepBtn').style.display='';$('stepNote').textContent=t().demoNote(EX.length);render()};
+$('stepBtn').onclick=()=>{
+  if(step>=EX.length){$('stepNote').textContent=t().endDemo;return}
+  const r=next(),tb=autoTable(EX[step]);seat(`${t().group} ${step+1}`,EX[step],r.pick,reason(r)||(tb.length>1?t().joined(tb.join('+'),capOf(tb)):''),tb);step++;
+  $('stepNote').textContent=t().stepNote(step,EX.length,r.pick)};
+render();
+}
+</script>
+</body>
+</html>
